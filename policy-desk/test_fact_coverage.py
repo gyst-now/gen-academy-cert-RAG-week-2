@@ -43,6 +43,12 @@ class EvidenceTests(unittest.TestCase):
         selection=allocate(plan,[doc(1)],['Unknown exception'],5)
         self.assertFalse(selection.coverage[0]['complete'])
 
+    def test_oversized_evidence_bundle_is_partial_instead_of_discarding_everything(self):
+        plan=EvidencePlan.model_validate({'facts':[{'fact':1,'citations':[1,2,3,4,5,6],'complete':True}]})
+        selection=allocate(plan,[doc(i) for i in range(6)],['Many conditions'],5)
+        self.assertEqual(len(selection.documents),5)
+        self.assertFalse(selection.coverage[0]['complete'])
+
     def test_missing_duplicate_and_fabricated_references_fail_closed(self):
         plans=[{'facts':[]},
                {'facts':[{'fact':1,'citations':[9],'complete':True}]},
@@ -67,25 +73,26 @@ class EvidenceTests(unittest.TestCase):
     def test_independent_verification_requires_a_real_quote_about_the_fact(self):
         selection=Selection([doc(1)],[{'fact':'Source exception','complete':True}])
         model=Mock();model.invoke.return_value=SimpleNamespace(text=json.dumps({'facts':[
-            {'fact':1,'citations':[1],'complete':True,'proofs':[{'citation':1,'quote':doc(1).page_content}]}]}))
+            {'fact':1,'citations':[1],'complete':True,'proofs':[{'citation':1,'units':[1]}]}]}))
         result=verify_selection(selection,['Source exception'],'Question','',model)
         self.assertTrue(result.coverage[0]['complete'])
         self.assertEqual(result.documents,[doc(1)])
+        self.assertEqual(result.coverage[0]['proof_quotes'][0]['quote'],doc(1).page_content)
 
     def test_exact_but_unrelated_pay_text_cannot_verify_a_reimbursement_cap(self):
         paragraph=Document(id='pay',page_content='Eligible employees receive 100% of their weekly wages for up to 25 working days.',
                            metadata={'title':'Policy','section':'Sick pay','scope':'global'})
         selection=Selection([paragraph],[{'fact':'Annual tuition reimbursement cap','complete':True}])
         model=Mock();model.invoke.return_value=SimpleNamespace(text=json.dumps({'facts':[
-            {'fact':1,'citations':[1],'complete':True,'proofs':[{'citation':1,'quote':paragraph.page_content}]}]}))
+            {'fact':1,'citations':[1],'complete':True,'proofs':[{'citation':1,'units':[1]}]}]}))
         result=verify_selection(selection,['Annual tuition reimbursement cap'],'Question','',model)
         self.assertEqual(result.documents,[])
         self.assertFalse(result.coverage[0]['complete'])
 
-    def test_invented_quote_cannot_verify_a_fact(self):
+    def test_invented_source_unit_cannot_verify_a_fact(self):
         selection=Selection([doc(1)],[{'fact':'Source exception','complete':True}])
         model=Mock();model.invoke.return_value=SimpleNamespace(text=json.dumps({'facts':[
-            {'fact':1,'citations':[1],'complete':True,'proofs':[{'citation':1,'quote':'Source exception is waived in all circumstances.'}]}]}))
+            {'fact':1,'citations':[1],'complete':True,'proofs':[{'citation':1,'units':[99]}]}]}))
         result=verify_selection(selection,['Source exception'],'Question','',model)
         self.assertEqual(result.documents,[])
         self.assertFalse(result.coverage[0]['complete'])
@@ -93,7 +100,7 @@ class EvidenceTests(unittest.TestCase):
     def test_missing_fact_verification_keeps_a_supported_part_and_discloses_gap(self):
         selection=Selection([doc(1)],[{'fact':'Source exception','complete':True},{'fact':'Unknown reimbursement','complete':False}])
         model=Mock();model.invoke.return_value=SimpleNamespace(text=json.dumps({'facts':[
-            {'fact':1,'citations':[1],'complete':True,'proofs':[{'citation':1,'quote':doc(1).page_content}]},
+            {'fact':1,'citations':[1],'complete':True,'proofs':[{'citation':1,'units':[1]}]},
             {'fact':2,'citations':[],'complete':False,'proofs':[]}]}))
         checked=verify_selection(selection,['Source exception','Unknown reimbursement'],'Question','',model)
         response=rag.respond({'question':'Question','documents':checked.documents,'coverage_check':checked.coverage})['response']
@@ -114,6 +121,13 @@ class ClarificationTests(unittest.TestCase):
                                         'requested_facts':None,'work_country':None})
         updated,_=enforce_context({'question':'Which state leave benefits apply to me?'},route)
         self.assertEqual(updated.missing_details,['jurisdiction'])
+
+    def test_unambiguous_scalar_fields_preserve_their_meaning(self):
+        route=rag.Route.model_validate({'status':'clarify','missing_details':'jurisdiction',
+                                        'requested_facts':'A procedure','jurisdiction_level':'state'})
+        self.assertEqual(route.missing_details,['jurisdiction'])
+        self.assertEqual(route.requested_facts,['A procedure'])
+        self.assertEqual(route.jurisdiction_level,'subdivision')
 
     def test_country_only_never_resolves_state_specific_eligibility(self):
         for status in ['retrieve','clarify']:

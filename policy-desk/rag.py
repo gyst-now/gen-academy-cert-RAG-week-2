@@ -23,7 +23,8 @@ CANDIDATES = 12
 RETRIEVAL_VARIANTS = ("hybrid", "dense", "dense_diverse", "dense_split", "hybrid_split", "fact_coverage")
 COMPOUND_QUESTION = re.compile(
     r"\b(?:versus|vs\.?|compare|difference between)\b|"
-    r"\b(?:and|also)\s+(?:(?:if|then)\s+)?(?:how|what|when|where|who|can|do|does|is|are)\b",
+    r"\b(?:and|also)\s+(?:(?:if|then)\s+)?(?:how|what|when|where|who|which|can|do|does|is|are)\b|"
+    r"[,;]\s*(?:and\s+)?(?:how|what|when|where|who|which)\b",
     re.I,
 )
 STOPWORDS = set("a an and are at be by can could do does for from had has have how i if in is it me my of on or our should so than that the their them then there these they this to up use was we were what when where which who why will with would you your".split())
@@ -49,13 +50,24 @@ class Route(BaseModel):
 
     @field_validator("missing_details", "requested_facts", mode="before")
     @classmethod
-    def empty_arrays(cls, value):
-        return [] if value is None or value == "" else value
+    def empty_arrays(cls, value, info):
+        if value is None or value == "":
+            return []
+        if isinstance(value,str) and (info.field_name=="requested_facts" or value in ("leave_reason","jurisdiction","residence","service")):
+            return [value]
+        return value
 
     @field_validator("work_country", "work_subdivision", mode="before")
     @classmethod
     def empty_locations(cls, value):
         return "" if value is None else value
+
+    @field_validator("jurisdiction_level", mode="before")
+    @classmethod
+    def empty_level(cls, value):
+        if value is None or value == "":
+            return "none"
+        return "subdivision" if value in ("state","province","state/province") else value
 
 
 class State(TypedDict, total=False):
@@ -338,6 +350,10 @@ def route_question(state):
          "including definitions, pay, disclosure/privacy, returning position and exceptions when "
          "asked. Preserve policy names and relevant supplied location in each question. Do not "
          "answer or invent missing facts. Use at most six facts, grouping closely related steps. "
+         "Do not expand a simple procedure request into unasked questions about pay, eligibility, "
+         "definitions, or return to work. A simple how-to question should normally have ONE fact "
+         "covering its procedure and conditions. Split only distinct requests actually expressed "
+         "by the user; do not add a general policy checklist. "
          "For clarify, missing_details must be nonempty. Use leave_reason and "
          "jurisdiction when both are unknown, and only leave_reason after a location-only reply. "
          "Do not repeat the user's question. The server will ask for the listed fields. "
@@ -367,6 +383,10 @@ def find_evidence(state):
             return {"documents": retrieve(query, mode="hybrid", rerank=False)}
         requested = state["routing"].requested_facts
         facts = list(dict.fromkeys(fact.strip() for fact in requested if fact.strip())) or [query]
+        if len(facts)>2 and not COMPOUND_QUESTION.search(query):
+            # Keep a simple question intact instead of expanding it into topics
+            # the user never requested. The original words remain the full task.
+            facts = [query]
         truncated = len(facts) > MAX_FACTS
         facts = facts[:MAX_FACTS]
         queries = list(dict.fromkeys([query, *facts]))
