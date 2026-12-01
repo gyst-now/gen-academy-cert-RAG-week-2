@@ -6,6 +6,7 @@ const mode = document.querySelector("#mode");
 const access = document.querySelector("#access");
 const accessWrap = document.querySelector("#access-wrap");
 let previousQuestion = null;
+let clarificationContext = null;
 
 fetch("/api/status").then(response => response.json()).then(status => {
   mode.textContent = status.snapshot_ready
@@ -17,6 +18,7 @@ fetch("/api/status").then(response => response.json()).then(status => {
 for (const button of document.querySelectorAll("#examples button")) {
   button.addEventListener("click", () => {
     previousQuestion = null;
+    clarificationContext = null;
     input.value = button.textContent;
     input.focus();
   });
@@ -64,7 +66,7 @@ form.addEventListener("submit", async event => {
     const response = await fetch("/api/chat", {
       method: "POST",
       headers,
-      body: JSON.stringify({question, previous_question: context}),
+      body: JSON.stringify({question, previous_question: context, clarification_context: clarificationContext}),
     });
     const data = await response.json();
     if (!response.ok) {
@@ -76,6 +78,7 @@ form.addEventListener("submit", async event => {
     previousQuestion = data.status === "clarify"
       ? [context, question].filter(Boolean).join(" ").slice(-1200)
       : null;
+    clarificationContext = data.status === "clarify" ? (data.clarification_context || null) : null;
   } catch (error) {
     bubble.firstChild.textContent = error.message;
     input.value = question;

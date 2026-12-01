@@ -1,0 +1,18 @@
+# Clarification loop hotfix — December 1, 2026
+
+On main `6ef0e7b`, the three-turn conversation “Which policy applies to my two-week absence?” → a state → a leave reason repeatedly requested the reason. A real-model reproduction failed for vacation, surgery and personal reasons. The browser was carrying prior messages correctly; the router continued returning `leave_reason` as missing. Its state-only follow-up instruction was not constrained to the current message. Earlier checks covered a state-only follow-up, but did not continue to the reason reply.
+
+The router now extracts supplied reasons and locations, distinguishes the current reply from older state-only messages, and accepts a decision not to share a reason. A bounded clarification context passes accepted information and the last requested fields between browser and API. The server removes accepted/declined reasons from missing fields and accepts free-text replies to a reason-only prompt, rather than relying on a list of medical keywords. A second-stage guard prevents the answer selector from restarting the generic reason loop.
+
+People who decline to share receive general information with an explicit explanation that the bot cannot determine their personal policy or entitlement. It does not make a claim that an employer never needs documentation. Additional jurisdiction or eligibility facts can still require clarification; a known country does not automatically satisfy a state-specific question. Inappropriate requests retain their priority.
+
+The JavaScript asset URL was versioned so reloading fetches the corrected client. The existing two-field request format remains supported. Context is bounded, treated as untrusted user data, and is not stored in a new server session or database.
+
+Validation before staging:
+
+- Four API regressions reproduced the repeated prompt before the repair and passed afterward.
+- All 17 grounding and conversation tests passed, including retained reasons, free-text replies, refusal, country/state precision, safety priority and observed model JSON normalization.
+- Four real-model graph conversations using Illinois finished with cited answers: vacation, life-saving surgery, caring for a sick relative and declining a reason.
+- A real Edge browser against the local app completed the three reported Illinois cases through the actual UI, API, model and database. It verified the browser passed the clarification context and the final response did not repeat the prompt.
+
+Run `python -m unittest test_grounding test_conversation` to repeat the deterministic regressions. This hotfix changes conversation handling only; it does not merge the question-splitting experiment or change retrieval, embeddings, corpus or schema. It does not claim perfect policy coverage.

@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, StringConstraints
 
 from corpus import ROOT, SNAPSHOT
+from conversation import ClarificationContext
 from rag import chat_graph
 
 load_dotenv(ROOT / ".env")
@@ -21,6 +22,7 @@ Question = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1,
 class ChatRequest(BaseModel):
     question: Question
     previous_question: Question | None = None
+    clarification_context: ClarificationContext | None = None
 
 
 @app.get("/", include_in_schema=False)
