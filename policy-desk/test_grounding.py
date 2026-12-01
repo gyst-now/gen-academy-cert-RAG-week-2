@@ -66,10 +66,11 @@ class GroundingTests(unittest.TestCase):
     def test_router_clarification_skips_retrieval_in_the_graph(self):
         model = Mock()
         model.invoke.return_value = SimpleNamespace(text=json.dumps({
-            "status": "clarify", "question": "What is the reason for your leave?", "requested_facts": []}))
+            "status": "clarify", "missing_details": ["leave_reason"], "requested_facts": []}))
         with patch.object(rag, "chat_model", return_value=model), patch.object(rag, "retrieve_variant") as retrieve:
             result = rag.chat_graph.invoke({"question": "California", "previous_question": "Which local leave law applies to me?"})
         self.assertEqual(result["response"]["status"], "clarify")
+        self.assertEqual(result["response"]["answer"], "Could you provide the reason for your leave?")
         self.assertEqual(result["response"]["sources"], [])
         retrieve.assert_not_called()
 
