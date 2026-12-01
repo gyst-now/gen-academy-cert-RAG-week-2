@@ -17,7 +17,7 @@ from corpus import SNAPSHOT
 
 TOP_K = 5
 CANDIDATES = 12
-RETRIEVAL_VARIANTS = ("hybrid", "dense", "dense_diverse", "dense_split")
+RETRIEVAL_VARIANTS = ("hybrid", "dense", "dense_diverse", "dense_split", "hybrid_split")
 COMPOUND_QUESTION = re.compile(
     r"\b(?:versus|vs\.?|compare|difference between)\b|"
     r"\b(?:and|also)\s+(?:(?:if|then)\s+)?(?:how|what|when|where|who|can|do|does|is|are)\b",
@@ -189,9 +189,15 @@ def retrieve_variant(query, variant, *, rerank=False):
         raise ValueError(f"Unknown retrieval variant: {variant}")
     if variant in ("hybrid", "dense"):
         return retrieve(query, mode=variant, rerank=rerank)
-    candidates = retrieve(query, mode="dense", rerank=rerank, limit=CANDIDATES)
-    if variant == "dense_split":
-        searches = [retrieve(part, mode="dense", rerank=rerank) for part in subqueries(query)]
+    mode = "hybrid" if variant == "hybrid_split" else "dense"
+    parts = subqueries(query) if variant.endswith("_split") else []
+    # The hybrid treatment is identical to main unless decomposition succeeds.
+    # This keeps single-lookup questions and failed splits on the baseline path.
+    if variant == "hybrid_split" and not parts:
+        return retrieve(query, mode="hybrid", rerank=rerank)
+    candidates = retrieve(query, mode=mode, rerank=rerank, limit=CANDIDATES)
+    if variant.endswith("_split"):
+        searches = [retrieve(part, mode=mode, rerank=rerank) for part in parts]
         # Keep the best full-question match and reserve a chance for each clause.
         clause_hits = [docs[0] for docs in searches if docs]
         candidates = (candidates[:1] + clause_hits + candidates[1:]
