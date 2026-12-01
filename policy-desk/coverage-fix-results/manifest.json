@@ -1,0 +1,116 @@
+{
+  "formal_runtime_commit": "0b619080f2e4ccfd463cca9fce08a8ab613efa10",
+  "baseline_commit": "6ef0e7b84daea4f514f0dfd7faf127e0d1347287",
+  "formal_calls": 260,
+  "targeted_calls": 2,
+  "archives": [
+    {
+      "file": "coverage-fix-regression.json.gz",
+      "role": "formal",
+      "raw_sha256": "c5ac081823a1a2808e821076655fe08c76be5066f01c895a50ceb5d8be565e14",
+      "gzip_sha256": "6dcecb1577b0f09666283b2dfc12cc3b66cd27a0a3a627e9652e16a52a993841",
+      "calls": 100
+    },
+    {
+      "file": "coverage-fix-validation.json.gz",
+      "role": "formal",
+      "raw_sha256": "5a252f6d948e9248a3714f2b7cad6098eb17d968543cbf13e8e787690731fe98",
+      "gzip_sha256": "842a09a701c40eaaafc1db3da854e63776db643c84703a8cd7114c13862b1a58",
+      "calls": 100
+    },
+    {
+      "file": "coverage-fix-holdout-1.json.gz",
+      "role": "formal",
+      "raw_sha256": "3e05d3698c1fcda966f1932ab1687bdb9874a88790ac51b1b0e701e554197842",
+      "gzip_sha256": "ea78f54e374a53f0167540a53be203e8fe5f68ba11f069d4ac5c4adb9cd8ad77",
+      "calls": 30
+    },
+    {
+      "file": "coverage-fix-holdout-2.json.gz",
+      "role": "formal",
+      "raw_sha256": "554daf19cbde49976ed51507a44ba57d1099555b9abc161f0a7a57efe30253e3",
+      "gzip_sha256": "dbecc2c2460f14277634358231e0b992269a91ba9d20fdb4998202ab6bf2ee30",
+      "calls": 30
+    },
+    {
+      "file": "development-runs.json.gz",
+      "role": "development_only_excluded_from_formal_totals",
+      "raw_sha256": "bbe5be5fd8fb19fdbc6747644fdd845e567fa7933c81a361272dcc22d06ae6aa",
+      "gzip_sha256": "2d0352117269a2c2553649c157a25a319df445d7ec4c9bb9f78604f5ce1fd7af",
+      "members": [
+        "coverage-fix-pilot.json",
+        "coverage-fix-pilot2.json",
+        "coverage-fix-fresh-preflight.json",
+        "coverage-fix-validation-before-verifier.json",
+        "coverage-verifier-pilot.json",
+        "coverage-units-pilot.json",
+        "coverage-fix-regression-before-unit-hardening.json",
+        "coverage-fix-holdout-1-before-unit-hardening.json",
+        "coverage-fix-holdout-2-before-unit-hardening.json"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "comparison-runtime/clarification.py",
+      "sha256": "fa40c5f3f01df9764d7b7acc37d87fb5f72296c67fe9c399b077b9172b4f00b1",
+      "bytes": 7289
+    },
+    {
+      "path": "comparison-runtime/evidence.py",
+      "sha256": "90f732a8fe1066ea9deff7697104f12c5c92e10a85a6d93e489dccf8af46cc29",
+      "bytes": 11445
+    },
+    {
+      "path": "comparison-runtime/rag.py",
+      "sha256": "b8d2ff1fc4dbc3f359032671f3618747e93be4c10a81e38758a8e4fccdf8114d",
+      "bytes": 28186
+    },
+    {
+      "path": "comparison-summary.json",
+      "sha256": "ba9c4f9ca4b8e5a1a2676c6ff4971084bc6df13077f20d632443b99593cea4ca",
+      "bytes": 50837
+    },
+    {
+      "path": "coverage-fix-holdout-1.json.gz",
+      "sha256": "ea78f54e374a53f0167540a53be203e8fe5f68ba11f069d4ac5c4adb9cd8ad77",
+      "bytes": 22046
+    },
+    {
+      "path": "coverage-fix-holdout-2.json.gz",
+      "sha256": "dbecc2c2460f14277634358231e0b992269a91ba9d20fdb4998202ab6bf2ee30",
+      "bytes": 21462
+    },
+    {
+      "path": "coverage-fix-regression.json.gz",
+      "sha256": "6dcecb1577b0f09666283b2dfc12cc3b66cd27a0a3a627e9652e16a52a993841",
+      "bytes": 74282
+    },
+    {
+      "path": "coverage-fix-routing-replay.json",
+      "sha256": "eb38d92b12e5d9abd659133fc99d3f0c73f71b5bd13cf9d8608be9f281aa7c94",
+      "bytes": 2309
+    },
+    {
+      "path": "coverage-fix-targeted-v17.json",
+      "sha256": "abb50c220a40f4034157f9f2a6d1ac1a68e04993f2ee1c46565367ca5b2f11c7",
+      "bytes": 45240
+    },
+    {
+      "path": "coverage-fix-validation.json.gz",
+      "sha256": "842a09a701c40eaaafc1db3da854e63776db643c84703a8cd7114c13862b1a58",
+      "bytes": 67700
+    },
+    {
+      "path": "development-runs.json.gz",
+      "sha256": "2d0352117269a2c2553649c157a25a319df445d7ec4c9bb9f78604f5ce1fd7af",
+      "bytes": 231786
+    },
+    {
+      "path": "integrity-audit.json",
+      "sha256": "18f06689b7dd1d777cd45a4635e575ebbe0e4c1f48aa767d5e6b248606a94140",
+      "bytes": 351
+    }
+  ],
+  "targeted_note": "Final guard and overflow grouping tested separately; routing fixed but expected caregiver evidence still missing. Pure replay changes V17 only. Final rag.py has CRLF restored after targeted run; logic unchanged."
+}

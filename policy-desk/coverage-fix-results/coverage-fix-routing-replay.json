@@ -1,0 +1,53 @@
+{
+  "replayed_treatment_routes": 130,
+  "changed": [
+    {
+      "file": "coverage-fix-validation.json",
+      "id": "V17",
+      "before": {
+        "status": "clarify",
+        "missing_details": [
+          "jurisdiction"
+        ],
+        "requested_facts": [
+          "Routing procedure for six-day sick absences in the U.S.",
+          "Routing procedure for six-day caregiver absences in the U.S.",
+          "Routing procedure for six-day sick absences in locations outside the U.S.",
+          "Routing procedure for six-day caregiver absences in locations outside the U.S.",
+          "Local reporting rules that take priority for six-day sick absences in the U.S.",
+          "Local reporting rules that take priority for six-day caregiver absences in the U.S.",
+          "Local reporting rules that take priority for six-day sick absences outside the U.S.",
+          "Local reporting rules that take priority for six-day caregiver absences outside the U.S."
+        ],
+        "jurisdiction_level": "country",
+        "work_country": "",
+        "work_subdivision": ""
+      },
+      "after": {
+        "status": "retrieve",
+        "missing_details": [],
+        "requested_facts": [
+          "Routing procedure for six-day sick absences in the U.S.",
+          "Routing procedure for six-day caregiver absences in the U.S.",
+          "Routing procedure for six-day sick absences in locations outside the U.S.",
+          "Routing procedure for six-day caregiver absences in locations outside the U.S.",
+          "Local reporting rules that take priority for six-day sick absences in the U.S.",
+          "Local reporting rules that take priority for six-day caregiver absences in the U.S.",
+          "Local reporting rules that take priority for six-day sick absences outside the U.S.",
+          "Local reporting rules that take priority for six-day caregiver absences outside the U.S."
+        ],
+        "jurisdiction_level": "country",
+        "work_country": "",
+        "work_subdivision": ""
+      }
+    }
+  ],
+  "overflow_facts": [
+    {
+      "file": "coverage-fix-validation.json",
+      "id": "V17",
+      "facts": 8
+    }
+  ],
+  "limitation": "Pure guard replay of saved post-router inputs, not a fresh end-to-end rerun."
+}

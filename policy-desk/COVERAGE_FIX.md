@@ -1,53 +1,85 @@
-# Evidence selection and clarification follow-up
+# Evidence selection and clarification fixes
 
-Branch: `question-splitting-50`. No merge or production deployment is authorized for this experiment.
+The updated `question-splitting-50` branch finds more of the evidence needed for compound questions and handles missing context more reliably than main. It remains **unmerged and undeployed**. Two evidence-selection gaps remain, and the additional model work increases latency and token use.
 
-## Frozen comparison design
+The [Google Sheet](https://docs.google.com/spreadsheets/d/1R0O0y9gfYftEBYYVVa9cmBLVNeQj8EXnV7QlNuahbyg/edit#gid=19001100) adds Fix Summary, Fix Questions, Fix Runs and Fix Failures. Historical experiment tabs are preserved.
 
-Baseline is unchanged main `6ef0e7b84daea4f514f0dfd7faf127e0d1347287`. The candidate uses `fact_coverage` and the branch's updated context checks. Models and the original 119-chunk Supabase index stay the same.
+## Implementation
 
-The router now emits standalone requests for each fact and identifies the jurisdiction level needed. A server guard checks for a missing state/province, preserves known location-only follow-ups, and asks for missing residence/service facts in personal CFRA/FMLA eligibility assessments. General policy questions do not require personal details. Policy-related supporting tools are explicitly in scope.
+This branch defaults to `POLICY_RETRIEVAL_VARIANT=fact_coverage`. Main retains its existing behavior.
 
-For evidence selection, full-question and per-fact searches use hybrid and dense retrieval. The candidates are interleaved by rank, deduplicated by chunk ID, and capped at 48. An evidence selector assesses each fact independently, including conditions that span multiple chunks under the same heading. A deterministic allocator preserves whole evidence bundles within five final passages. Any incomplete fact or fact omitted by the budget triggers the partial-answer notice. Invalid plans cannot produce a factual answer. The response still consists only of server-rendered source excerpts.
+- The router identifies requested facts and missing context. Each fact and the original question receive hybrid and dense searches. Results are interleaved and deduplicated into at most 48 candidate passages.
+- A per-fact selector builds evidence bundles, allowing multiple chunks under one heading. The final allocator retains at most five passages and marks facts incomplete when their needed evidence is omitted.
+- An independent verifier references numbered source paragraphs. The server resolves actual text, rejects invalid references and substantively unrelated evidence, and ignores model-written factual prose. Numbered references replace a copied-quote format that caused false refusals when the model abbreviated long quotations.
+- Responses display exact source excerpts with section and scope. Incomplete facts receive the explicit notice: “The available handbook passages do not verify the remaining part of your question.”
+- Clarification checks retain supplied location and leave reason. Personal eligibility requests ask for relevant state, residence, service or actual hours. General named-policy lookups do not require personal eligibility details. Surgery and family medical-care reasons are not repeatedly requested. Missing structured values are normalized before validation.
+- A final guard also recognizes general handbook comparisons across locations. If the router extracts more than six facts, overflow is grouped rather than silently dropped. This last change was tested separately after the full comparison, as disclosed below.
 
-This changes more than the previous splitting treatment: it adds a larger candidate pool, fact-level reranking and clarification fixes. Final response passages remain capped at five, but the selector can read up to 48 candidate passages. Input tokens and latency must therefore be reported alongside quality; this is not an equal-token comparison or an isolated test of splitting alone.
+These changes address needed same-heading chunks being excluded, relevant clauses losing the top-five competition, unrelated sick-pay text being used to certify a tuition cap, unnecessary location prompts, repeated reasons and failure to distinguish missing actual hours from known service duration. They add no policy documents and do not authorize guessing from model memory.
 
-## Suites and scoring
+## Full comparison
 
-- Development pilots: only previously known failures from the old 50-question suite. Pilot results are excluded from the formal comparison.
-- Regression: all 50 old questions, one paired pass against main. Original labels and the separately documented equivalent-source sensitivity remain intact.
-- Fresh: `eval_validation_50.json`, frozen before its first candidate evaluation. Fifty distinct new questions: 34 answerable (30 fully supported, 4 deliberately partly unsupported) and 16 routing cases. Eight require particular clarification fields. Two paired passes use alternating arm order. These are 50 distinct fresh questions, not 100 independent questions.
-- Primary coverage measure: all labeled, supported evidence groups appear in final citations. For the four partial cases this only measures the supported part; correct disclosure of the unsupported part is scored separately.
-- Additional measures: retrieved evidence completeness, average required-evidence recall, response type, missing-field completeness, partial disclosure, source-text fidelity, provider errors, model calls, input/output tokens, mean and 95th-percentile graph time.
-- Source fidelity is not independent policy-owner adjudication of accuracy or applicability. Labels are agent-authored against the frozen snapshot. The snapshot is not refreshed during this comparison.
+Main was pinned to `6ef0e7b84daea4f514f0dfd7faf127e0d1347287`. The full-comparison candidate runtime was `0b619080f2e4ccfd463cca9fce08a8ab613efa10`. Both used `gpt-4.1-mini`, `text-embedding-3-small`, and the same 119-chunk November 8 snapshot. Live Supabase IDs/content matched that snapshot; no corpus or database changes were made.
 
-Before considering a later runtime merge, look for at least four additional complete fresh cases per pass, no source-text fidelity regression, all eight fresh clarification checks passing, all four partial-disclosure cases passing, and a measured 95th-percentile graph time under ten seconds. Inspect any regression, including returning-position exceptions and medical privacy. The user's instruction to leave the branch unmerged applies regardless of the result.
+| Measure | Main | Updated branch |
+|---|---:|---:|
+| Old 50: complete expected evidence, 36 answerable | 23/36 | 35/36 |
+| Old 50: previously accepted equivalent sources | 25/36 | 36/36 |
+| Old 50: correct clarification fields | 5/6 | 6/6 |
+| Newer 50 retest: complete supported evidence | 22/34 | 32/34 |
+| Newer 50 retest: correct clarification fields | 3/8 | 8/8 |
+| Newer 50 retest: required partial disclosure | 1/4 | 4/4 |
+| Held-out 15 pass 1: complete supported evidence | 6/9 | 9/9 |
+| Held-out 15 pass 2: complete supported evidence | 6/9 | 9/9 |
+| Held-out clarification, each pass | 1/3 | 3/3 |
+| Held-out partial disclosure, each pass | 1/2 | 2/2 |
+| Held-out mean graph seconds, both passes | 1.91 | 3.17 |
+| Held-out worst per-pass nearest-rank p95 seconds | 3.89 | 5.78 |
+| Held-out mean chat input tokens | 1,928.8 | 6,283.9 |
+| Runtime/provider errors across 260 calls | 1 | 0 |
+
+The full comparison covers 115 distinct questions and 260 graph invocations: old 50 once per arm, newer 50 once per arm, held-out 15 twice per arm. There were no paired losses in complete expected citations. Main's U19 `ValueError` remains scored as a failure; it was not silently retried.
+
+Complete supported evidence means every pre-labeled group for the answerable portion is cited. Four newer-50 and two held-out questions intentionally combine supported and unsupported requests. Their evidence scores cover only supported parts; disclosure of missing information is scored separately. The seven wholly supported held-out questions passed 7/7 on the candidate in each pass.
+
+X02 on the old 50 misses the strict short-link chunk but cites the fuller sick-leave procedure. The previously documented equivalent-source analysis accepts that source. Primary labels remain unchanged; equivalent-source sensitivity is reported separately.
+
+## Freshness and development history
+
+This is not a claim that the final implementation passed 50 unseen questions without iteration.
+
+1. `eval_fresh_50.json` initially contained U01–U50. A preflight used U01–U18 and exposed unnecessary personal-jurisdiction questions on general CFRA/NYPFL lookups. Those 18 cases were retired to development.
+2. `eval_validation_50.json` combined untouched U19–U50 with new V01–V18. Its first fresh pass on `b5ef676` covered labeled supported evidence in 34/34 cases, but clarification passed 6/8 and partial disclosure 3/4. U36/U40 repeated known reasons; U33 incorrectly certified an unsupported tuition cap using unrelated text. This set became development data after inspection and fixes.
+3. `eval_holdout_15.json` W01–W15 was frozen before first use. It was then reused after paragraph-reference format hardening driven by older regression cases. Both final passes passed the measured evidence, clarification and disclosure checks. Two passes measure some variability; they are not 30 independent questions or an untouched final blind study.
+4. The final candidate is more conservative than the first fresh-50 version. Assess its 32/34 result alongside the improved disclosure; the earlier 34/34 alone did not establish better accuracy.
+
+Complete outputs and intermediate runs are archived in `coverage-fix-results/`. Superseded development runs are excluded from formal totals. Fixtures, code/corpus hashes and `score_revision.py` make labels and provenance auditable.
+
+## Remaining failures and final targeted check
+
+**U24: CFRA versus global military reinstatement.** CFRA and a short military summary were retained, but the fuller escalator-position and exception clauses (`fb5e9f6a9efcfa0911b5`) were missed. The candidate marked those facts unverified and disclosed the incomplete answer. This remains a real evidence-selection gap.
+
+**V17: general comparison of six-day sick/caregiver absences inside and outside the U.S.** The full comparison unnecessarily asked for the employee's location. A subsequent generic comparison guard and overflow-fact fix removed the prompt. A separate real graph test on the final code now answers and marks missing evidence explicitly, but still misses the expected extended-caregiver routing passage. It scores 3/4 evidence groups, not a complete answer. Main also scored 3/4 in that targeted test, missing a different group. This follow-up is excluded from 260-call totals and does not revise 32/34 upward.
+
+Replaying the old and new pure guards on all 130 saved treatment routes changed only V17. V17 was also the only saved route with over six requested facts. This is replay of recorded inputs, not another end-to-end evaluation. All **40 unit regressions pass** on the final code, including general comparisons and personal-location checks.
+
+Across the full runs and targeted follow-up, a mechanical audit verified 352 exact snapshot excerpts and 409 valid source-paragraph references in 262 calls, with no five-source cap or incomplete-notice violations. This establishes text integrity, not policy applicability or complete answers.
+
+## Interpretation
+
+Evidence and clarification improve materially on these fixtures. The additional verifier catches unsupported certification and exposes missing coverage. The tradeoff is roughly 1.65 times held-out latency and 3.26 times chat input tokens. Candidate held-out p95 remained below the ten-second project target in this small sequential run.
+
+Labels are agent-authored and lack independent policy-owner adjudication. The corpus is a public handbook snapshot, not complete employer policies or a live Workday tenant. Timing includes model and database networking but excludes Vercel HTTP transport, browser rendering, cold starts and concurrency. No deployment or browser test was performed in this revision. Exact citation fidelity does not establish universal accuracy.
+
+**Keep the branch unmerged as requested.** Before a future merge, review the two clause-selection misses and independently adjudicate labels. A separately authored acceptance set would provide stronger evidence of generalization than further tuning on these questions.
 
 ## Reproduce
 
+Use a checkout of pinned main, the frozen snapshot and server-side model/read-only Supabase credentials. Never commit `.env` files.
+
 ```powershell
 python -m unittest test_grounding test_splitting test_fact_coverage
-python evaluate_50.py --variants main fact_coverage --suite eval_50.json --env PATH_TO_ENV --snapshot PATH_TO_SNAPSHOT --baseline PATH_TO_UNCHANGED_MAIN --output data/coverage-fix-regression.json
-python evaluate_50.py --variants main fact_coverage --suite eval_validation_50.json --env PATH_TO_ENV --snapshot PATH_TO_SNAPSHOT --baseline PATH_TO_UNCHANGED_MAIN --output data/coverage-fix-fresh-1.json
-python evaluate_50.py --variants main fact_coverage --suite eval_validation_50.json --order-offset 1 --env PATH_TO_ENV --snapshot PATH_TO_SNAPSHOT --baseline PATH_TO_UNCHANGED_MAIN --output data/coverage-fix-fresh-2.json
+python evaluate_50.py --variants main fact_coverage --suite eval_validation_50.json --baseline PATH_TO_PINNED_MAIN --env PATH_TO_ENV --snapshot PATH_TO_FROZEN_CHUNKS --output data/retest.json
 ```
 
-## Preflight correction and untouched replacement set
-
-The first fresh-set preflight reached U01–U18 and exposed an over-clarification bug: a named policy jurisdiction was treated as a missing personal work location during general handbook lookups. That preflight was stopped and excluded from the formal scores. Those 18 questions are development cases. The final set retains the untouched U19–U50 questions and adds 18 newly authored V01–V18 questions. Exact question text and labels are frozen in `eval_validation_50.json`. No final-set question was used to choose or tune this correction. The original preflight fixture and archived responses are retained for audit.
-
-## Final verification and reserve holdout
-
-The first untouched 50-question validation pass on revision b5ef676 found all expected supported evidence (34/34) but repeated a supplied leave reason in two cases and incorrectly treated sick-pay passages as support for an unrelated tuition limit. It passed 6/8 clarification checks and 3/4 partial-disclosure checks. These results are retained, not overwritten, and this 50-question set is now a development/retest set.
-
-The final candidate adds an independent verifier over the five selected passages. Every retained fact citation must point to valid numbered source paragraphs; the server retrieves the supporting text directly, and rejects fabricated unit references or unrelated subject matter. The verifier assesses completeness separately from the first selector, and a gap in either assessment produces the partial notice. A server check removes generic leave-reason prompts when a concrete reason has already been stated.
-
-Final protocol: retest the old 50 and the revised 50 once each against main, then run two paired passes on 15 additional untouched reserve questions (`eval_holdout_15.json`). The reserve has 9 answerable cases (including 2 partial) and 6 routing cases, with 3 explicit clarification checks. Final headline freshness claims refer to those 15 reserve questions. Reused validation results are labeled as retests. All formal final runs must use identical runtime hashes. A future merge assessment should inspect complete reserve evidence, all clarification and partial-disclosure checks, source fidelity, regressions and latency. The branch remains unmerged regardless.
-
-## Reference-format hardening
-
-The first reserve pass and repeat each found 9/9 complete supported answers, 3/3 clarification checks and 2/2 partial notices. The subsequent old-case regression pass exposed false refusals from the verifier reproducing long or ellipsized quotes. The final verifier now returns numbered paragraph references, and the server resolves those references to exact source text. Large evidence bundles are handled by the existing five-passage allocator as partial answers instead of being rejected as malformed. Empty jurisdiction-level serialization is normalized, and simple how-to questions are not expanded into unasked topics. Changes were driven by old regression cases, not reserve outcomes. Reserve questions remain frozen but are reused after this hardening; this is a repeatable small holdout, not an independent blind study of the final revision. All interrupted and superseded runs are retained separately.
-
-## Results
-
-Pending the frozen comparison runs.
+`score_revision.py --help` documents the four-run scorer. `--runtime-snapshot` uses exact archived runtime files; `--targeted-followup` records the later test separately. Raw outputs include routes, citations, facts, proof references, errors, timings and chat token usage.

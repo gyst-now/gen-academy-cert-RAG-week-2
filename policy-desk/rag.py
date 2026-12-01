@@ -387,8 +387,10 @@ def find_evidence(state):
             # Keep a simple question intact instead of expanding it into topics
             # the user never requested. The original words remain the full task.
             facts = [query]
-        truncated = len(facts) > MAX_FACTS
-        facts = facts[:MAX_FACTS]
+        if len(facts)>MAX_FACTS:
+            # Preserve every requested part, grouping overflow instead of
+            # silently dropping location alternatives or conditions.
+            facts = facts[:MAX_FACTS-1] + ["; ".join(facts[MAX_FACTS-1:])]
         queries = list(dict.fromkeys([query, *facts]))
         def search(part):
             return [retrieve(part, mode=mode, rerank=False, limit=CANDIDATES)
@@ -401,9 +403,6 @@ def find_evidence(state):
         selection = verify_selection(selection, facts, state["question"],
                                      state.get("previous_question", ""), model, TOP_K)
         coverage = selection.coverage
-        if truncated:
-            coverage.append({"fact": "Additional requested facts exceed this response budget",
-                             "complete": False, "required_ids": [], "selected_ids": []})
         return {"documents": selection.documents, "coverage_check": coverage,
                 "candidate_count": len(candidates), "evidence_queries": queries,
                 "candidate_ids": [doc.id for doc in candidates],

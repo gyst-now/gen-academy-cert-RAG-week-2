@@ -79,7 +79,10 @@ def enforce_context(state, routing):
     named_policy = bool(re.search(r"\b(?:CFRA|FMLA|NYPFL)\b", text, re.I))
     procedure = bool(GENERAL_PROCEDURE.search(text)) and not ELIGIBILITY.search(text)
     general_named_policy = named_policy and (procedure or not assessment) and not (choose or state_rule or local_rule)
-    if general_named_policy:
+    general_location_comparison = (not assessment and not (choose or state_rule or local_rule)
+        and bool(re.search(r"\b(?:handbook|policy|policies)\b",text,re.I))
+        and bool(re.search(r"\b(?:versus|vs\.?|compared with)\b",text,re.I)))
+    if general_named_policy or general_location_comparison:
         # The policy's name supplies the scope of a general handbook lookup;
         # its jurisdiction does not make the employee's location a prerequisite.
         missing = []
@@ -105,7 +108,7 @@ def enforce_context(state, routing):
             missing.append("jurisdiction")
     elif subdivision and "jurisdiction" in missing:
         missing.remove("jurisdiction")
-    status = "clarify" if missing else ("retrieve" if routing.status == "clarify" and (routing.missing_details or general_named_policy) else routing.status)
+    status = "clarify" if missing else ("retrieve" if routing.status == "clarify" and (routing.missing_details or general_named_policy or general_location_comparison) else routing.status)
     return routing.model_copy(update={"status": status, "missing_details": missing}), {
         "work_country": country, "work_subdivision": subdivision, "jurisdiction_level": level,
         "service_known": service_known, "hours_known": hours_known,

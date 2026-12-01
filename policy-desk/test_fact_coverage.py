@@ -167,6 +167,18 @@ class ClarificationTests(unittest.TestCase):
         updated,_=enforce_context({'question':'For a U.S. employee taking FMLA, who reviews payroll sources?'},rag.Route(status='retrieve'))
         self.assertEqual(updated.status,'retrieve')
 
+    def test_explicit_general_location_comparison_does_not_need_personal_location(self):
+        route=rag.Route(status='clarify',missing_details=['jurisdiction'],jurisdiction_level='country')
+        updated,_=enforce_context({'question':'How does the handbook route six-day sick and caregiver absences in the U.S. versus other locations?'},route)
+        self.assertEqual(updated.status,'retrieve')
+        self.assertEqual(updated.missing_details,[])
+
+    def test_personal_comparison_still_requires_missing_jurisdiction(self):
+        route=rag.Route(status='clarify',missing_details=['jurisdiction'],jurisdiction_level='subdivision')
+        updated,_=enforce_context({'question':'Which state policy covers me for caregiving versus my own surgery?'},route)
+        self.assertEqual(updated.status,'clarify')
+        self.assertIn('jurisdiction',updated.missing_details)
+
     def test_safety_and_unavailable_account_routes_remain_priorities(self):
         for status in ['inappropriate','out_of_scope','insufficient_evidence']:
             route=rag.Route(status=status)

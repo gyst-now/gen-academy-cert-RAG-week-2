@@ -38,6 +38,9 @@ def main():
     parser.add_argument('--validation',type=Path,required=True)
     parser.add_argument('--holdout',type=Path,nargs=2,required=True)
     parser.add_argument('--before-verifier',type=Path)
+    parser.add_argument('--runtime-snapshot',type=Path,default=ROOT,
+                        help='Exact runtime files used for the full comparison')
+    parser.add_argument('--targeted-followup',type=Path)
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
     reports=[json.loads(p.read_text(encoding='utf-8')) for p in [args.regression,args.validation,*args.holdout]]
@@ -46,7 +49,7 @@ def main():
     keys=('baseline_commit','snapshot_sha256','chat_model','embed_model','k','treatment_source_sha256')
     if any(any(report[k]!=reports[0][k] for k in keys) for report in reports):parser.error('Different code, corpus or models in final runs')
     for name,digest in reports[0]['treatment_source_sha256'].items():
-        if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest:parser.error(f'Runtime changed: {name}')
+        if hashlib.sha256((args.runtime_snapshot/name).read_bytes()).hexdigest()!=digest:parser.error(f'Runtime changed: {name}')
     result={'provenance':{k:reports[0][k] for k in keys},'runs':[],'failures':[]}
     names=['old_50_regression','validation_50_retest','holdout_15_pass_1','holdout_15_pass_2']
     additions=json.loads((ROOT/'eval_50_equivalents.json').read_text(encoding='utf-8'))['additions']
@@ -87,6 +90,11 @@ def main():
         before=json.loads(args.before_verifier.read_text(encoding='utf-8'));validate(before,fixtures[1])
         result['before_verifier_development']={'source_hashes':before['treatment_source_sha256'],'summary':summarize(before['cases']),
             'note':'Fresh for b5ef676, then used as development data for verifier and repeated-reason fixes.'}
+    if args.targeted_followup:
+        followup=json.loads(args.targeted_followup.read_text(encoding='utf-8'))
+        result['targeted_followup']={'summary':summarize(followup['cases']),
+            'source_hashes':followup['treatment_source_sha256'],
+            'note':'Separate post-comparison V17 guard check. Not included in the 260-run totals. Routing fixed; caregiver evidence still incomplete.'}
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
     print(json.dumps({'assessment':result['assessment'],'runs':[{k:v for k,v in r.items() if k not in ('fully_supported','equivalent_source_sensitivity')} for r in result['runs']]},indent=2))

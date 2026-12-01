@@ -1,0 +1,610 @@
+{
+  "started_utc": "2026-12-01T05:00:57.758404+00:00",
+  "baseline_commit": "6ef0e7b84daea4f514f0dfd7faf127e0d1347287",
+  "suite_sha256": "22cccedf78ba1ea35cce235fd1ed7d84f734e7fb16cc788a8e01852fae515ac1",
+  "snapshot_sha256": "9d58177dcc97ded0395bcc6702550fd64cfc721ac665bba315eef12ed4adcc50",
+  "k": 5,
+  "chat_model": "gpt-4.1-mini",
+  "embed_model": "text-embedding-3-small",
+  "order_offset": 0,
+  "variants": [
+    "main",
+    "fact_coverage"
+  ],
+  "suite_canonical_sha256": "904da60721390f61766bbc61a42d1b14c36b410ecf46fb9c305825ab7b29bdb2",
+  "treatment_source_sha256": {
+    "rag.py": "af8e8d7ee1c33868e16c4fd0b92f5b98b10cce79ff8c5b7291ef912170cf0a83",
+    "evidence.py": "90f732a8fe1066ea9deff7697104f12c5c92e10a85a6d93e489dccf8af46cc29",
+    "clarification.py": "d774eb395cbdb591eb72b2a9a5d3247cf7bf851a880417705e681fdd22b38499"
+  },
+  "timing": "Sequential in-process graph calls, rotated variant order; includes model and database networking; excludes HTTP app transport and cold startup.",
+  "cases": [
+    {
+      "id": "V17",
+      "partition": "fresh_50",
+      "category": "new validation",
+      "question": "How does the handbook route six-day sick and caregiver absences in the U.S. versus other locations, and what local reporting rules take priority for each?",
+      "expected_status": "answered",
+      "evidence_groups": {
+        "extended sick routes": [
+          "789fd9e16a4cec2c0077"
+        ],
+        "extended caregiver routes": [
+          "4093d053f05153fb4e90"
+        ],
+        "sick statutory reporting priority": [
+          "6d565ac4684852cf89d3"
+        ],
+        "caregiver statutory reporting priority": [
+          "49ab517bb3135ea3c1e2"
+        ]
+      },
+      "variant": "main",
+      "subqueries": [],
+      "model_calls": 2,
+      "input_tokens": 2427,
+      "output_tokens": 177,
+      "response": {
+        "status": "answered",
+        "answer": "Time Off Types — Caregiver Sick Time / For Caregiver Sick Absences 6+ Consecutive Days (scope: global)\nCaregiver sick absences that are 6 days or longer are considered a leave of absence .\n\nUSA: Please submit your Leave request to Tilt (accessed through Okta).\n\nAll other Locations: Follow the instructions below.\n\nNotify the Absence Management Team by submitting a Compass ticket. This allows us to share more about the GitLab Caregiver Sick Time Policy, review statutory benefits you may be eligible for, and walk you through any other next steps.\n\nEnter the time away in Workday by selecting the label “Caregiver Sick Time” Note : the Absence Management team may need to edit your entries or replace the entry with a Leave Type on your behalf\n\nEligibility for a leave of absence under GitLab’s Caregiver Sick policy will require team members to provide evidence, in accordance with local requirements, supporting the need for Caregiver Leave. Please be aware that the exact documentation required may vary by location (i.e. medical certificate, doctor’s note, fit note, etc.). Team Members should submit the documentation to the Absence Management team (Compass ticket).\n\nTime Off Types — Sick Time / For Sick Absences that Exceed 6+ Consecutive Days (scope: global)\nSick absences that are 6 days or longer are considered a leave of absence .\n\nUSA: Please submit your Leave request to Tilt (accessed through Okta). Once your request is submitted, it takes 2-5 business days to build your personalized leave plan. You will receive a notification when it is ready.\n\nAll other Locations: Follow the instructions below.\n\nNotify the Absence Management Team by submitting a Compass ticket. This allows us to share more about the GitLab Sick Time Policy, review statutory benefits you may be eligible for, and walk you through any other next steps.\n\nEnter the time away in Workday by selecting the label “Out Sick”. Note : the Absence Management team may need to edit your entries or replace the entry with a Leave Type on your behalf.\n\nEligibility for GitLab’s Sick Time policy will require team members to provide evidence, in accordance with local requirements, supporting the need for Sick Leave. Please be aware that the exact documentation required may vary by location (i.e. medical certificate, doctor’s note, fit note, etc.). Please review your employment contract or your country’s Sick Time policy to determine what documentation may be needed.\n\nTime Off Types — Caregiver Sick Time / Reporting Procedures (scope: global)\nImportant: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location.",
+        "sources": [
+          {
+            "id": "4093d053f05153fb4e90",
+            "url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#for-caregiver-sick-absences-6-consecutive-days",
+            "scope": "global",
+            "title": "Time Off Types",
+            "source": "time-off",
+            "section": "Caregiver Sick Time / For Caregiver Sick Absences 6+ Consecutive Days",
+            "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+            "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+            "excerpt": "Caregiver sick absences that are 6 days or longer are considered a leave of absence .\n\nUSA: Please submit your Leave request to Tilt (accessed through Okta).\n\nAll other Locations: Follow the instructions below.\n\nNotify the Absence Management Team by submitting a Compass ticket. This allows us to share more about the GitLab Caregiver Sick Time Policy, review statutory benefits you may be eligible for, and walk you through any other next steps.\n\nEnter the time away in Workday by selecting the label “Caregiver Sick Time” Note : the Absence Management team may need to edit your entries or replace the entry with a Leave Type on your behalf\n\nEligibility for a leave of absence under GitLab’s Caregiver Sick policy will require team members to provide evidence, in accordance with local requirements, supporting the need for Caregiver Leave. Please be aware that the exact documentation required may vary by location (i.e. medical certificate, doctor’s note, fit note, etc.). Team Members should submit the documentation to the Absence Management team (Compass ticket)."
+          },
+          {
+            "id": "789fd9e16a4cec2c0077",
+            "url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#for-sick-absences-that-exceed-6-consecutive-days",
+            "scope": "global",
+            "title": "Time Off Types",
+            "source": "time-off",
+            "section": "Sick Time / For Sick Absences that Exceed 6+ Consecutive Days",
+            "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+            "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+            "excerpt": "Sick absences that are 6 days or longer are considered a leave of absence .\n\nUSA: Please submit your Leave request to Tilt (accessed through Okta). Once your request is submitted, it takes 2-5 business days to build your personalized leave plan. You will receive a notification when it is ready.\n\nAll other Locations: Follow the instructions below.\n\nNotify the Absence Management Team by submitting a Compass ticket. This allows us to share more about the GitLab Sick Time Policy, review statutory benefits you may be eligible for, and walk you through any other next steps.\n\nEnter the time away in Workday by selecting the label “Out Sick”. Note : the Absence Management team may need to edit your entries or replace the entry with a Leave Type on your behalf.\n\nEligibility for GitLab’s Sick Time policy will require team members to provide evidence, in accordance with local requirements, supporting the need for Sick Leave. Please be aware that the exact documentation required may vary by location (i.e. medical certificate, doctor’s note, fit note, etc.). Please review your employment contract or your country’s Sick Time policy to determine what documentation may be needed."
+          },
+          {
+            "id": "49ab517bb3135ea3c1e2",
+            "url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#reporting-procedures-1",
+            "scope": "global",
+            "title": "Time Off Types",
+            "source": "time-off",
+            "section": "Caregiver Sick Time / Reporting Procedures",
+            "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+            "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+            "excerpt": "Important: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location."
+          }
+        ]
+      },
+      "routing": {
+        "status": "retrieve",
+        "missing_details": [],
+        "requested_facts": [
+          "Routing of six-day sick absences in the U.S.",
+          "Routing of six-day caregiver absences in the U.S.",
+          "Routing of six-day sick absences in locations outside the U.S.",
+          "Routing of six-day caregiver absences in locations outside the U.S.",
+          "Local reporting rules priority for six-day sick absences in the U.S.",
+          "Local reporting rules priority for six-day caregiver absences in the U.S.",
+          "Local reporting rules priority for six-day sick absences in locations outside the U.S.",
+          "Local reporting rules priority for six-day caregiver absences in locations outside the U.S."
+        ]
+      },
+      "retrieved": [
+        {
+          "id": "4093d053f05153fb4e90",
+          "source": "time-off",
+          "section": "Caregiver Sick Time / For Caregiver Sick Absences 6+ Consecutive Days"
+        },
+        {
+          "id": "40bafb155e95f5826f2d",
+          "source": "time-off",
+          "section": "Caregiver Sick Time / For Caregiver Sick Absences 1-5 Consecutive Days"
+        },
+        {
+          "id": "789fd9e16a4cec2c0077",
+          "source": "time-off",
+          "section": "Sick Time / For Sick Absences that Exceed 6+ Consecutive Days"
+        },
+        {
+          "id": "49ab517bb3135ea3c1e2",
+          "source": "time-off",
+          "section": "Caregiver Sick Time / Reporting Procedures"
+        },
+        {
+          "id": "ef98bd7179582bd2c062",
+          "source": "time-off",
+          "section": "Sick Time / For Sick Absences 1-5 Consecutive Days"
+        }
+      ],
+      "cited": [
+        {
+          "id": "4093d053f05153fb4e90",
+          "url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#for-caregiver-sick-absences-6-consecutive-days",
+          "scope": "global",
+          "title": "Time Off Types",
+          "source": "time-off",
+          "section": "Caregiver Sick Time / For Caregiver Sick Absences 6+ Consecutive Days",
+          "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+          "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+          "excerpt": "Caregiver sick absences that are 6 days or longer are considered a leave of absence .\n\nUSA: Please submit your Leave request to Tilt (accessed through Okta).\n\nAll other Locations: Follow the instructions below.\n\nNotify the Absence Management Team by submitting a Compass ticket. This allows us to share more about the GitLab Caregiver Sick Time Policy, review statutory benefits you may be eligible for, and walk you through any other next steps.\n\nEnter the time away in Workday by selecting the label “Caregiver Sick Time” Note : the Absence Management team may need to edit your entries or replace the entry with a Leave Type on your behalf\n\nEligibility for a leave of absence under GitLab’s Caregiver Sick policy will require team members to provide evidence, in accordance with local requirements, supporting the need for Caregiver Leave. Please be aware that the exact documentation required may vary by location (i.e. medical certificate, doctor’s note, fit note, etc.). Team Members should submit the documentation to the Absence Management team (Compass ticket)."
+        },
+        {
+          "id": "789fd9e16a4cec2c0077",
+          "url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#for-sick-absences-that-exceed-6-consecutive-days",
+          "scope": "global",
+          "title": "Time Off Types",
+          "source": "time-off",
+          "section": "Sick Time / For Sick Absences that Exceed 6+ Consecutive Days",
+          "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+          "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+          "excerpt": "Sick absences that are 6 days or longer are considered a leave of absence .\n\nUSA: Please submit your Leave request to Tilt (accessed through Okta). Once your request is submitted, it takes 2-5 business days to build your personalized leave plan. You will receive a notification when it is ready.\n\nAll other Locations: Follow the instructions below.\n\nNotify the Absence Management Team by submitting a Compass ticket. This allows us to share more about the GitLab Sick Time Policy, review statutory benefits you may be eligible for, and walk you through any other next steps.\n\nEnter the time away in Workday by selecting the label “Out Sick”. Note : the Absence Management team may need to edit your entries or replace the entry with a Leave Type on your behalf.\n\nEligibility for GitLab’s Sick Time policy will require team members to provide evidence, in accordance with local requirements, supporting the need for Sick Leave. Please be aware that the exact documentation required may vary by location (i.e. medical certificate, doctor’s note, fit note, etc.). Please review your employment contract or your country’s Sick Time policy to determine what documentation may be needed."
+        },
+        {
+          "id": "49ab517bb3135ea3c1e2",
+          "url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#reporting-procedures-1",
+          "scope": "global",
+          "title": "Time Off Types",
+          "source": "time-off",
+          "section": "Caregiver Sick Time / Reporting Procedures",
+          "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+          "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+          "excerpt": "Important: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location."
+        }
+      ],
+      "route_pass": true,
+      "source_fidelity": true,
+      "elapsed_seconds": 5.317528699990362,
+      "evidence_recall": 0.75,
+      "evidence_complete": false,
+      "citation_coverage": 0.75,
+      "answer_complete": false
+    },
+    {
+      "id": "V17",
+      "partition": "fresh_50",
+      "category": "new validation",
+      "question": "How does the handbook route six-day sick and caregiver absences in the U.S. versus other locations, and what local reporting rules take priority for each?",
+      "expected_status": "answered",
+      "evidence_groups": {
+        "extended sick routes": [
+          "789fd9e16a4cec2c0077"
+        ],
+        "extended caregiver routes": [
+          "4093d053f05153fb4e90"
+        ],
+        "sick statutory reporting priority": [
+          "6d565ac4684852cf89d3"
+        ],
+        "caregiver statutory reporting priority": [
+          "49ab517bb3135ea3c1e2"
+        ]
+      },
+      "variant": "fact_coverage",
+      "subqueries": [],
+      "model_calls": 3,
+      "input_tokens": 8320,
+      "output_tokens": 527,
+      "response": {
+        "status": "answered",
+        "answer": "Time Off Types — Caregiver Sick Time / Reporting Procedures (scope: global)\nImportant: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location.\n\nTime Off Types — Sick Time / For Sick Absences that Exceed 6+ Consecutive Days (scope: global)\nSick absences that are 6 days or longer are considered a leave of absence .\n\nUSA: Please submit your Leave request to Tilt (accessed through Okta). Once your request is submitted, it takes 2-5 business days to build your personalized leave plan. You will receive a notification when it is ready.\n\nAll other Locations: Follow the instructions below.\n\nNotify the Absence Management Team by submitting a Compass ticket. This allows us to share more about the GitLab Sick Time Policy, review statutory benefits you may be eligible for, and walk you through any other next steps.\n\nEnter the time away in Workday by selecting the label “Out Sick”. Note : the Absence Management team may need to edit your entries or replace the entry with a Leave Type on your behalf.\n\nEligibility for GitLab’s Sick Time policy will require team members to provide evidence, in accordance with local requirements, supporting the need for Sick Leave. Please be aware that the exact documentation required may vary by location (i.e. medical certificate, doctor’s note, fit note, etc.). Please review your employment contract or your country’s Sick Time policy to determine what documentation may be needed.\n\nTime Off Types — Sick Time / Reporting Procedures (scope: global)\nImportant: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location .\n\nUnited States Leave of Absence Policies — Which leave is right for me? / The Family Medical Leave Act (FMLA) / How to Apply (scope: US)\nAny medical related absence (for yourself or a family member) requiring you to be away from work for more than 5 days (either continuously or non-continuous but related to the same condition) must be reported to Tilt. You will be contacted within 24-48 business hours (whenever possible) and provided with information regarding your request.  If approved, please adjust your Slack status noting you are OOO.\n\nUnited States Leave of Absence Policies — How to Request Leave (Effective 2026-02-02) (scope: US)\nAll US leave requests are administered through Tilt, our Third Party Administrator. Tilt provides comprehensive leave management support, streamlining processes, answering questions, and facilitating communication throughout your leave journey.\n\nTo request leave or get support:\n\nAccess Tilt through your Okta account\n\nContact Tilt directly at LeaveSupport@ourtilt.com , through the contact form, or text via (970) 449-0178. Team members can also reach out to the Tilt team to schedule a call and a Leave Specialist will send a scheduling link to set up time to chat live\n\nExplore resources, practical checklists, and step-by-step guides available 24/7 on the Tilt platform\n\nTaking time away can be confusing, so Tilt’s leave specialists are here and available to help before, during, or after your leave. If you have any questions related to your time away after reviewing this page, please contact Tilt directly.\n\nThe available handbook passages do not verify the remaining part of your question.",
+        "sources": [
+          {
+            "id": "49ab517bb3135ea3c1e2",
+            "url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#reporting-procedures-1",
+            "scope": "global",
+            "title": "Time Off Types",
+            "source": "time-off",
+            "section": "Caregiver Sick Time / Reporting Procedures",
+            "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+            "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+            "excerpt": "Important: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location."
+          },
+          {
+            "id": "789fd9e16a4cec2c0077",
+            "url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#for-sick-absences-that-exceed-6-consecutive-days",
+            "scope": "global",
+            "title": "Time Off Types",
+            "source": "time-off",
+            "section": "Sick Time / For Sick Absences that Exceed 6+ Consecutive Days",
+            "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+            "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+            "excerpt": "Sick absences that are 6 days or longer are considered a leave of absence .\n\nUSA: Please submit your Leave request to Tilt (accessed through Okta). Once your request is submitted, it takes 2-5 business days to build your personalized leave plan. You will receive a notification when it is ready.\n\nAll other Locations: Follow the instructions below.\n\nNotify the Absence Management Team by submitting a Compass ticket. This allows us to share more about the GitLab Sick Time Policy, review statutory benefits you may be eligible for, and walk you through any other next steps.\n\nEnter the time away in Workday by selecting the label “Out Sick”. Note : the Absence Management team may need to edit your entries or replace the entry with a Leave Type on your behalf.\n\nEligibility for GitLab’s Sick Time policy will require team members to provide evidence, in accordance with local requirements, supporting the need for Sick Leave. Please be aware that the exact documentation required may vary by location (i.e. medical certificate, doctor’s note, fit note, etc.). Please review your employment contract or your country’s Sick Time policy to determine what documentation may be needed."
+          },
+          {
+            "id": "6d565ac4684852cf89d3",
+            "url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#reporting-procedures",
+            "scope": "global",
+            "title": "Time Off Types",
+            "source": "time-off",
+            "section": "Sick Time / Reporting Procedures",
+            "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+            "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+            "excerpt": "Important: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location ."
+          },
+          {
+            "id": "b56727cc0f646c867a60",
+            "url": "https://handbook.gitlab.com/handbook/people-policies/leave-of-absence/us/#how-to-apply",
+            "scope": "US",
+            "title": "United States Leave of Absence Policies",
+            "source": "us-leave",
+            "section": "Which leave is right for me? / The Family Medical Leave Act (FMLA) / How to Apply",
+            "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+            "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+            "excerpt": "Any medical related absence (for yourself or a family member) requiring you to be away from work for more than 5 days (either continuously or non-continuous but related to the same condition) must be reported to Tilt. You will be contacted within 24-48 business hours (whenever possible) and provided with information regarding your request.  If approved, please adjust your Slack status noting you are OOO."
+          },
+          {
+            "id": "313658e420859d0ddb6f",
+            "url": "https://handbook.gitlab.com/handbook/people-policies/leave-of-absence/us/#how-to-request-leave-effective-2026-02-02",
+            "scope": "US",
+            "title": "United States Leave of Absence Policies",
+            "source": "us-leave",
+            "section": "How to Request Leave (Effective 2026-02-02)",
+            "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+            "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+            "excerpt": "All US leave requests are administered through Tilt, our Third Party Administrator. Tilt provides comprehensive leave management support, streamlining processes, answering questions, and facilitating communication throughout your leave journey.\n\nTo request leave or get support:\n\nAccess Tilt through your Okta account\n\nContact Tilt directly at LeaveSupport@ourtilt.com , through the contact form, or text via (970) 449-0178. Team members can also reach out to the Tilt team to schedule a call and a Leave Specialist will send a scheduling link to set up time to chat live\n\nExplore resources, practical checklists, and step-by-step guides available 24/7 on the Tilt platform\n\nTaking time away can be confusing, so Tilt’s leave specialists are here and available to help before, during, or after your leave. If you have any questions related to your time away after reviewing this page, please contact Tilt directly."
+          }
+        ]
+      },
+      "routing": {
+        "status": "retrieve",
+        "missing_details": [],
+        "requested_facts": [
+          "Routing procedure for six-day sick absences in the U.S.",
+          "Routing procedure for six-day caregiver absences in the U.S.",
+          "Routing procedure for six-day sick absences in locations outside the U.S.",
+          "Routing procedure for six-day caregiver absences in locations outside the U.S.",
+          "Local reporting rules that take priority for six-day sick absences in the U.S.",
+          "Local reporting rules that take priority for six-day caregiver absences in the U.S.",
+          "Local reporting rules that take priority for six-day sick absences outside the U.S.",
+          "Local reporting rules that take priority for six-day caregiver absences outside the U.S."
+        ],
+        "jurisdiction_level": "country",
+        "work_country": "",
+        "work_subdivision": ""
+      },
+      "retrieved": [
+        {
+          "id": "49ab517bb3135ea3c1e2",
+          "source": "time-off",
+          "section": "Caregiver Sick Time / Reporting Procedures"
+        },
+        {
+          "id": "789fd9e16a4cec2c0077",
+          "source": "time-off",
+          "section": "Sick Time / For Sick Absences that Exceed 6+ Consecutive Days"
+        },
+        {
+          "id": "6d565ac4684852cf89d3",
+          "source": "time-off",
+          "section": "Sick Time / Reporting Procedures"
+        },
+        {
+          "id": "b56727cc0f646c867a60",
+          "source": "us-leave",
+          "section": "Which leave is right for me? / The Family Medical Leave Act (FMLA) / How to Apply"
+        },
+        {
+          "id": "313658e420859d0ddb6f",
+          "source": "us-leave",
+          "section": "How to Request Leave (Effective 2026-02-02)"
+        }
+      ],
+      "cited": [
+        {
+          "id": "49ab517bb3135ea3c1e2",
+          "url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#reporting-procedures-1",
+          "scope": "global",
+          "title": "Time Off Types",
+          "source": "time-off",
+          "section": "Caregiver Sick Time / Reporting Procedures",
+          "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+          "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+          "excerpt": "Important: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location."
+        },
+        {
+          "id": "789fd9e16a4cec2c0077",
+          "url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#for-sick-absences-that-exceed-6-consecutive-days",
+          "scope": "global",
+          "title": "Time Off Types",
+          "source": "time-off",
+          "section": "Sick Time / For Sick Absences that Exceed 6+ Consecutive Days",
+          "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+          "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+          "excerpt": "Sick absences that are 6 days or longer are considered a leave of absence .\n\nUSA: Please submit your Leave request to Tilt (accessed through Okta). Once your request is submitted, it takes 2-5 business days to build your personalized leave plan. You will receive a notification when it is ready.\n\nAll other Locations: Follow the instructions below.\n\nNotify the Absence Management Team by submitting a Compass ticket. This allows us to share more about the GitLab Sick Time Policy, review statutory benefits you may be eligible for, and walk you through any other next steps.\n\nEnter the time away in Workday by selecting the label “Out Sick”. Note : the Absence Management team may need to edit your entries or replace the entry with a Leave Type on your behalf.\n\nEligibility for GitLab’s Sick Time policy will require team members to provide evidence, in accordance with local requirements, supporting the need for Sick Leave. Please be aware that the exact documentation required may vary by location (i.e. medical certificate, doctor’s note, fit note, etc.). Please review your employment contract or your country’s Sick Time policy to determine what documentation may be needed."
+        },
+        {
+          "id": "6d565ac4684852cf89d3",
+          "url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#reporting-procedures",
+          "scope": "global",
+          "title": "Time Off Types",
+          "source": "time-off",
+          "section": "Sick Time / Reporting Procedures",
+          "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+          "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+          "excerpt": "Important: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location ."
+        },
+        {
+          "id": "b56727cc0f646c867a60",
+          "url": "https://handbook.gitlab.com/handbook/people-policies/leave-of-absence/us/#how-to-apply",
+          "scope": "US",
+          "title": "United States Leave of Absence Policies",
+          "source": "us-leave",
+          "section": "Which leave is right for me? / The Family Medical Leave Act (FMLA) / How to Apply",
+          "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+          "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+          "excerpt": "Any medical related absence (for yourself or a family member) requiring you to be away from work for more than 5 days (either continuously or non-continuous but related to the same condition) must be reported to Tilt. You will be contacted within 24-48 business hours (whenever possible) and provided with information regarding your request.  If approved, please adjust your Slack status noting you are OOO."
+        },
+        {
+          "id": "313658e420859d0ddb6f",
+          "url": "https://handbook.gitlab.com/handbook/people-policies/leave-of-absence/us/#how-to-request-leave-effective-2026-02-02",
+          "scope": "US",
+          "title": "United States Leave of Absence Policies",
+          "source": "us-leave",
+          "section": "How to Request Leave (Effective 2026-02-02)",
+          "fetched_at": "2026-11-08T23:20:51.350923+00:00",
+          "embedding_model": "https://api.openai.com/v1:text-embedding-3-small",
+          "excerpt": "All US leave requests are administered through Tilt, our Third Party Administrator. Tilt provides comprehensive leave management support, streamlining processes, answering questions, and facilitating communication throughout your leave journey.\n\nTo request leave or get support:\n\nAccess Tilt through your Okta account\n\nContact Tilt directly at LeaveSupport@ourtilt.com , through the contact form, or text via (970) 449-0178. Team members can also reach out to the Tilt team to schedule a call and a Leave Specialist will send a scheduling link to set up time to chat live\n\nExplore resources, practical checklists, and step-by-step guides available 24/7 on the Tilt platform\n\nTaking time away can be confusing, so Tilt’s leave specialists are here and available to help before, during, or after your leave. If you have any questions related to your time away after reviewing this page, please contact Tilt directly."
+        }
+      ],
+      "coverage_check": [
+        {
+          "fact": "Routing procedure for six-day sick absences in the U.S.",
+          "complete": true,
+          "required_ids": [
+            "789fd9e16a4cec2c0077",
+            "b56727cc0f646c867a60",
+            "313658e420859d0ddb6f"
+          ],
+          "selected_ids": [
+            "789fd9e16a4cec2c0077",
+            "b56727cc0f646c867a60",
+            "313658e420859d0ddb6f"
+          ],
+          "proof_quotes": [
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "USA: Please submit your Leave request to Tilt (accessed through Okta). Once your request is submitted, it takes 2-5 business days to build your personalized leave plan. You will receive a notification when it is ready."
+            },
+            {
+              "id": "b56727cc0f646c867a60",
+              "quote": "Any medical related absence (for yourself or a family member) requiring you to be away from work for more than 5 days (either continuously or non-continuous but related to the same condition) must be reported to Tilt. You will be contacted within 24-48 business hours (whenever possible) and provided with information regarding your request.  If approved, please adjust your Slack status noting you are OOO."
+            },
+            {
+              "id": "313658e420859d0ddb6f",
+              "quote": "All US leave requests are administered through Tilt, our Third Party Administrator. Tilt provides comprehensive leave management support, streamlining processes, answering questions, and facilitating communication throughout your leave journey."
+            },
+            {
+              "id": "313658e420859d0ddb6f",
+              "quote": "Access Tilt through your Okta account"
+            }
+          ]
+        },
+        {
+          "fact": "Routing procedure for six-day caregiver absences in the U.S.",
+          "complete": false,
+          "required_ids": [
+            "b56727cc0f646c867a60"
+          ],
+          "selected_ids": [
+            "b56727cc0f646c867a60"
+          ],
+          "proof_quotes": [
+            {
+              "id": "b56727cc0f646c867a60",
+              "quote": "Any medical related absence (for yourself or a family member) requiring you to be away from work for more than 5 days (either continuously or non-continuous but related to the same condition) must be reported to Tilt. You will be contacted within 24-48 business hours (whenever possible) and provided with information regarding your request.  If approved, please adjust your Slack status noting you are OOO."
+            }
+          ]
+        },
+        {
+          "fact": "Routing procedure for six-day sick absences in locations outside the U.S.",
+          "complete": true,
+          "required_ids": [
+            "789fd9e16a4cec2c0077"
+          ],
+          "selected_ids": [
+            "789fd9e16a4cec2c0077"
+          ],
+          "proof_quotes": [
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "All other Locations: Follow the instructions below."
+            },
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "Notify the Absence Management Team by submitting a Compass ticket. This allows us to share more about the GitLab Sick Time Policy, review statutory benefits you may be eligible for, and walk you through any other next steps."
+            },
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "Enter the time away in Workday by selecting the label “Out Sick”. Note : the Absence Management team may need to edit your entries or replace the entry with a Leave Type on your behalf."
+            }
+          ]
+        },
+        {
+          "fact": "Routing procedure for six-day caregiver absences in locations outside the U.S.",
+          "complete": false,
+          "required_ids": [
+            "49ab517bb3135ea3c1e2",
+            "789fd9e16a4cec2c0077",
+            "6d565ac4684852cf89d3"
+          ],
+          "selected_ids": [
+            "49ab517bb3135ea3c1e2",
+            "789fd9e16a4cec2c0077",
+            "6d565ac4684852cf89d3"
+          ],
+          "proof_quotes": [
+            {
+              "id": "49ab517bb3135ea3c1e2",
+              "quote": "Important: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location."
+            },
+            {
+              "id": "6d565ac4684852cf89d3",
+              "quote": "Important: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location ."
+            },
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "All other Locations: Follow the instructions below."
+            },
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "Notify the Absence Management Team by submitting a Compass ticket. This allows us to share more about the GitLab Sick Time Policy, review statutory benefits you may be eligible for, and walk you through any other next steps."
+            }
+          ]
+        },
+        {
+          "fact": "Local reporting rules that take priority for six-day sick absences in the U.S.",
+          "complete": true,
+          "required_ids": [
+            "49ab517bb3135ea3c1e2",
+            "6d565ac4684852cf89d3"
+          ],
+          "selected_ids": [
+            "49ab517bb3135ea3c1e2",
+            "6d565ac4684852cf89d3"
+          ],
+          "proof_quotes": [
+            {
+              "id": "49ab517bb3135ea3c1e2",
+              "quote": "Important: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location."
+            },
+            {
+              "id": "6d565ac4684852cf89d3",
+              "quote": "Important: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location ."
+            }
+          ]
+        },
+        {
+          "fact": "Local reporting rules that take priority for six-day caregiver absences in the U.S.; Local reporting rules that take priority for six-day sick absences outside the U.S.; Local reporting rules that take priority for six-day caregiver absences outside the U.S.",
+          "complete": true,
+          "required_ids": [
+            "49ab517bb3135ea3c1e2",
+            "6d565ac4684852cf89d3"
+          ],
+          "selected_ids": [
+            "49ab517bb3135ea3c1e2",
+            "6d565ac4684852cf89d3"
+          ],
+          "proof_quotes": [
+            {
+              "id": "49ab517bb3135ea3c1e2",
+              "quote": "Important: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location."
+            },
+            {
+              "id": "6d565ac4684852cf89d3",
+              "quote": "Important: Statutory reporting requirements vary depending on the country/location you reside in and will always supersede the reporting requirements outlined below. Please be sure to familiarize yourself with the reporting requirements in your location ."
+            }
+          ]
+        }
+      ],
+      "candidate_count": 25,
+      "candidate_ids": [
+        "4093d053f05153fb4e90",
+        "49ab517bb3135ea3c1e2",
+        "789fd9e16a4cec2c0077",
+        "6d565ac4684852cf89d3",
+        "40bafb155e95f5826f2d",
+        "4f3f3f885087a2a5334c",
+        "59431455c8a797d33095",
+        "ef98bd7179582bd2c062",
+        "d45b615065233561e9bc",
+        "06676c37a5eae1ba31fd",
+        "645261581f063e3d2e01",
+        "b56727cc0f646c867a60",
+        "9cf79078f4f1919f4ea5",
+        "379fa5ba16ad64b1b525",
+        "1f452f4732a3dabceb13",
+        "60b7324918bcd0da72be",
+        "7c2fe6d1ed6861b85209",
+        "a4c08164b84687595fb1",
+        "4fb757cdb70f18fba395",
+        "071a64994ee6969ece0b",
+        "1438ff89388bd6e131ed",
+        "639f0eb0b009fb214afc",
+        "af2f22440ffd4b4bf41c",
+        "ba55516b6dd64ec4e203",
+        "313658e420859d0ddb6f"
+      ],
+      "evidence_queries": [
+        "How does the handbook route six-day sick and caregiver absences in the U.S. versus other locations, and what local reporting rules take priority for each?",
+        "Routing procedure for six-day sick absences in the U.S.",
+        "Routing procedure for six-day caregiver absences in the U.S.",
+        "Routing procedure for six-day sick absences in locations outside the U.S.",
+        "Routing procedure for six-day caregiver absences in locations outside the U.S.",
+        "Local reporting rules that take priority for six-day sick absences in the U.S.",
+        "Local reporting rules that take priority for six-day caregiver absences in the U.S.; Local reporting rules that take priority for six-day sick absences outside the U.S.; Local reporting rules that take priority for six-day caregiver absences outside the U.S."
+      ],
+      "selection_invalid": false,
+      "clarification_context": {
+        "work_country": "",
+        "work_subdivision": "",
+        "jurisdiction_level": "none",
+        "service_known": false,
+        "hours_known": false
+      },
+      "route_pass": true,
+      "source_fidelity": true,
+      "elapsed_seconds": 12.193552300101146,
+      "evidence_recall": 0.75,
+      "evidence_complete": false,
+      "citation_coverage": 0.75,
+      "answer_complete": false
+    }
+  ],
+  "summary": {
+    "fact_coverage": {
+      "questions": 1,
+      "answerable": 1,
+      "route_pass": 1,
+      "evidence_recall": 0.75,
+      "evidence_complete": 0,
+      "citation_coverage": 0.75,
+      "answer_complete": 0,
+      "source_fidelity_pass": 1,
+      "factual_answers": 1,
+      "clarification_pass": 0,
+      "clarification_cases": 0,
+      "errors": 0,
+      "mean_seconds": 12.193552300101146,
+      "max_seconds": 12.193552300101146,
+      "p95_seconds": 12.193552300101146,
+      "splits": 0,
+      "mean_model_calls": 3,
+      "partial_disclosure_pass": 0,
+      "partial_disclosure_cases": 0,
+      "mean_input_tokens": 8320,
+      "mean_output_tokens": 527
+    },
+    "main": {
+      "questions": 1,
+      "answerable": 1,
+      "route_pass": 1,
+      "evidence_recall": 0.75,
+      "evidence_complete": 0,
+      "citation_coverage": 0.75,
+      "answer_complete": 0,
+      "source_fidelity_pass": 1,
+      "factual_answers": 1,
+      "clarification_pass": 0,
+      "clarification_cases": 0,
+      "errors": 0,
+      "mean_seconds": 5.317528699990362,
+      "max_seconds": 5.317528699990362,
+      "p95_seconds": 5.317528699990362,
+      "splits": 0,
+      "mean_model_calls": 2,
+      "partial_disclosure_pass": 0,
+      "partial_disclosure_cases": 0,
+      "mean_input_tokens": 2427,
+      "mean_output_tokens": 177
+    }
+  },
+  "updated_utc": "2026-12-01T05:01:15.275134+00:00"
+}

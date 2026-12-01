@@ -1,0 +1,1552 @@
+{
+  "provenance": {
+    "baseline_commit": "6ef0e7b84daea4f514f0dfd7faf127e0d1347287",
+    "snapshot_sha256": "9d58177dcc97ded0395bcc6702550fd64cfc721ac665bba315eef12ed4adcc50",
+    "chat_model": "gpt-4.1-mini",
+    "embed_model": "text-embedding-3-small",
+    "k": 5,
+    "treatment_source_sha256": {
+      "rag.py": "b8d2ff1fc4dbc3f359032671f3618747e93be4c10a81e38758a8e4fccdf8114d",
+      "evidence.py": "90f732a8fe1066ea9deff7697104f12c5c92e10a85a6d93e489dccf8af46cc29",
+      "clarification.py": "fa40c5f3f01df9764d7b7acc37d87fb5f72296c67fe9c399b077b9172b4f00b1"
+    }
+  },
+  "runs": [
+    {
+      "suite": "old_50_regression",
+      "summary": {
+        "fact_coverage": {
+          "questions": 50,
+          "answerable": 36,
+          "route_pass": 50,
+          "evidence_recall": 0.9861111111111112,
+          "evidence_complete": 35,
+          "citation_coverage": 0.9861111111111112,
+          "answer_complete": 35,
+          "source_fidelity_pass": 36,
+          "factual_answers": 36,
+          "clarification_pass": 6,
+          "clarification_cases": 6,
+          "errors": 0,
+          "mean_seconds": 3.6427775079989804,
+          "max_seconds": 8.193894200026989,
+          "p95_seconds": 6.1652494999580085,
+          "splits": 0,
+          "mean_model_calls": 2.44,
+          "partial_disclosure_pass": 0,
+          "partial_disclosure_cases": 0,
+          "mean_input_tokens": 5883.48,
+          "mean_output_tokens": 129.96
+        },
+        "main": {
+          "questions": 50,
+          "answerable": 36,
+          "route_pass": 48,
+          "evidence_recall": 0.7638888888888888,
+          "evidence_complete": 23,
+          "citation_coverage": 0.7638888888888888,
+          "answer_complete": 23,
+          "source_fidelity_pass": 34,
+          "factual_answers": 34,
+          "clarification_pass": 5,
+          "clarification_cases": 6,
+          "errors": 0,
+          "mean_seconds": 2.3660064780153336,
+          "max_seconds": 5.379583399975672,
+          "p95_seconds": 4.9060390999075025,
+          "splits": 0,
+          "mean_model_calls": 1.7,
+          "partial_disclosure_pass": 0,
+          "partial_disclosure_cases": 0,
+          "mean_input_tokens": 1998.68,
+          "mean_output_tokens": 93.72
+        }
+      },
+      "paired": {
+        "gains": [
+          "X04",
+          "H02",
+          "H03",
+          "H04",
+          "H05",
+          "H06",
+          "F01",
+          "F02",
+          "F04",
+          "N09",
+          "N10",
+          "N14"
+        ],
+        "losses": []
+      },
+      "fully_supported": {
+        "fact_coverage": {
+          "questions": 36,
+          "answerable": 36,
+          "route_pass": 36,
+          "evidence_recall": 0.9861111111111112,
+          "evidence_complete": 35,
+          "citation_coverage": 0.9861111111111112,
+          "answer_complete": 35,
+          "source_fidelity_pass": 36,
+          "factual_answers": 36,
+          "clarification_pass": 0,
+          "clarification_cases": 0,
+          "errors": 0,
+          "mean_seconds": 4.7301620916696265,
+          "max_seconds": 8.193894200026989,
+          "p95_seconds": 6.3195315999910235,
+          "splits": 0,
+          "mean_model_calls": 3,
+          "partial_disclosure_pass": 0,
+          "partial_disclosure_cases": 0,
+          "mean_input_tokens": 7837.722222222223,
+          "mean_output_tokens": 164.77777777777777
+        },
+        "main": {
+          "questions": 36,
+          "answerable": 36,
+          "route_pass": 34,
+          "evidence_recall": 0.7638888888888888,
+          "evidence_complete": 23,
+          "citation_coverage": 0.7638888888888888,
+          "answer_complete": 23,
+          "source_fidelity_pass": 34,
+          "factual_answers": 34,
+          "clarification_pass": 0,
+          "clarification_cases": 0,
+          "errors": 0,
+          "mean_seconds": 3.035861447233603,
+          "max_seconds": 5.379583399975672,
+          "p95_seconds": 5.2007500000763685,
+          "splits": 0,
+          "mean_model_calls": 1.9722222222222223,
+          "partial_disclosure_pass": 0,
+          "partial_disclosure_cases": 0,
+          "mean_input_tokens": 2607.4444444444443,
+          "mean_output_tokens": 121.69444444444444
+        }
+      },
+      "suite_sha256": "cced9bc13691bdee666ef59fb9c219162947ea6c3a221df33d82d49f3c56ba49",
+      "suite_canonical_sha256": "7a6e2397c6b52d9a98ad9aba67fb40e5896ee43d5090ab71cb2da05ac098c88a",
+      "equivalent_source_sensitivity": {
+        "fact_coverage": {
+          "questions": 50,
+          "answerable": 36,
+          "route_pass": 50,
+          "evidence_recall": 1,
+          "evidence_complete": 36,
+          "citation_coverage": 1,
+          "answer_complete": 36,
+          "source_fidelity_pass": 36,
+          "factual_answers": 36,
+          "clarification_pass": 6,
+          "clarification_cases": 6,
+          "errors": 0,
+          "mean_seconds": 3.6427775079989804,
+          "max_seconds": 8.193894200026989,
+          "p95_seconds": 6.1652494999580085,
+          "splits": 0,
+          "mean_model_calls": 2.44,
+          "partial_disclosure_pass": 0,
+          "partial_disclosure_cases": 0,
+          "mean_input_tokens": 5883.48,
+          "mean_output_tokens": 129.96
+        },
+        "main": {
+          "questions": 50,
+          "answerable": 36,
+          "route_pass": 48,
+          "evidence_recall": 0.7916666666666666,
+          "evidence_complete": 25,
+          "citation_coverage": 0.7916666666666666,
+          "answer_complete": 25,
+          "source_fidelity_pass": 34,
+          "factual_answers": 34,
+          "clarification_pass": 5,
+          "clarification_cases": 6,
+          "errors": 0,
+          "mean_seconds": 2.3660064780153336,
+          "max_seconds": 5.379583399975672,
+          "p95_seconds": 4.9060390999075025,
+          "splits": 0,
+          "mean_model_calls": 1.7,
+          "partial_disclosure_pass": 0,
+          "partial_disclosure_cases": 0,
+          "mean_input_tokens": 1998.68,
+          "mean_output_tokens": 93.72
+        }
+      }
+    },
+    {
+      "suite": "validation_50_retest",
+      "summary": {
+        "fact_coverage": {
+          "questions": 50,
+          "answerable": 34,
+          "route_pass": 49,
+          "evidence_recall": 0.9558823529411765,
+          "evidence_complete": 32,
+          "citation_coverage": 0.9558823529411765,
+          "answer_complete": 32,
+          "source_fidelity_pass": 33,
+          "factual_answers": 33,
+          "clarification_pass": 8,
+          "clarification_cases": 8,
+          "errors": 0,
+          "mean_seconds": 3.7688289440097287,
+          "max_seconds": 7.016518200049177,
+          "p95_seconds": 6.35193010000512,
+          "splits": 0,
+          "mean_model_calls": 2.34,
+          "partial_disclosure_pass": 4,
+          "partial_disclosure_cases": 4,
+          "mean_input_tokens": 6336.64,
+          "mean_output_tokens": 134.14
+        },
+        "main": {
+          "questions": 50,
+          "answerable": 34,
+          "route_pass": 47,
+          "evidence_recall": 0.7769607843137255,
+          "evidence_complete": 22,
+          "citation_coverage": 0.7769607843137255,
+          "answer_complete": 22,
+          "source_fidelity_pass": 31,
+          "factual_answers": 31,
+          "clarification_pass": 3,
+          "clarification_cases": 8,
+          "errors": 1,
+          "mean_seconds": 2.058395964005031,
+          "max_seconds": 4.806177800055593,
+          "p95_seconds": 3.8241719000507146,
+          "splits": 0,
+          "mean_model_calls": 1.7,
+          "partial_disclosure_pass": 1,
+          "partial_disclosure_cases": 4,
+          "mean_input_tokens": 2184.12,
+          "mean_output_tokens": 75.62
+        }
+      },
+      "paired": {
+        "gains": [
+          "U19",
+          "U20",
+          "U22",
+          "U25",
+          "U28",
+          "U29",
+          "U30",
+          "U33",
+          "V08",
+          "V16"
+        ],
+        "losses": []
+      },
+      "fully_supported": {
+        "fact_coverage": {
+          "questions": 30,
+          "answerable": 30,
+          "route_pass": 29,
+          "evidence_recall": 0.95,
+          "evidence_complete": 28,
+          "citation_coverage": 0.95,
+          "answer_complete": 28,
+          "source_fidelity_pass": 29,
+          "factual_answers": 29,
+          "clarification_pass": 0,
+          "clarification_cases": 0,
+          "errors": 0,
+          "mean_seconds": 5.0204381466765575,
+          "max_seconds": 7.016518200049177,
+          "p95_seconds": 6.474358199862763,
+          "splits": 0,
+          "mean_model_calls": 2.933333333333333,
+          "partial_disclosure_pass": 0,
+          "partial_disclosure_cases": 0,
+          "mean_input_tokens": 8606.2,
+          "mean_output_tokens": 181
+        },
+        "main": {
+          "questions": 30,
+          "answerable": 30,
+          "route_pass": 28,
+          "evidence_recall": 0.7805555555555556,
+          "evidence_complete": 19,
+          "citation_coverage": 0.7805555555555556,
+          "answer_complete": 19,
+          "source_fidelity_pass": 28,
+          "factual_answers": 28,
+          "clarification_pass": 0,
+          "clarification_cases": 0,
+          "errors": 1,
+          "mean_seconds": 2.6475159666500985,
+          "max_seconds": 4.806177800055593,
+          "p95_seconds": 3.8241719000507146,
+          "splits": 0,
+          "mean_model_calls": 2,
+          "partial_disclosure_pass": 0,
+          "partial_disclosure_cases": 0,
+          "mean_input_tokens": 2949,
+          "mean_output_tokens": 99.96666666666667
+        }
+      },
+      "suite_sha256": "22cccedf78ba1ea35cce235fd1ed7d84f734e7fb16cc788a8e01852fae515ac1",
+      "suite_canonical_sha256": "904da60721390f61766bbc61a42d1b14c36b410ecf46fb9c305825ab7b29bdb2"
+    },
+    {
+      "suite": "holdout_15_pass_1",
+      "summary": {
+        "fact_coverage": {
+          "questions": 15,
+          "answerable": 9,
+          "route_pass": 15,
+          "evidence_recall": 1,
+          "evidence_complete": 9,
+          "citation_coverage": 1,
+          "answer_complete": 9,
+          "source_fidelity_pass": 9,
+          "factual_answers": 9,
+          "clarification_pass": 3,
+          "clarification_cases": 3,
+          "errors": 0,
+          "mean_seconds": 3.087200380008047,
+          "max_seconds": 5.0349135000724345,
+          "p95_seconds": 5.0349135000724345,
+          "splits": 0,
+          "mean_model_calls": 2.2,
+          "partial_disclosure_pass": 2,
+          "partial_disclosure_cases": 2,
+          "mean_input_tokens": 6308.4,
+          "mean_output_tokens": 117.66666666666667
+        },
+        "main": {
+          "questions": 15,
+          "answerable": 9,
+          "route_pass": 14,
+          "evidence_recall": 0.8333333333333334,
+          "evidence_complete": 6,
+          "citation_coverage": 0.7777777777777778,
+          "answer_complete": 6,
+          "source_fidelity_pass": 8,
+          "factual_answers": 8,
+          "clarification_pass": 1,
+          "clarification_cases": 3,
+          "errors": 0,
+          "mean_seconds": 1.893297693350663,
+          "max_seconds": 3.325908200116828,
+          "p95_seconds": 3.325908200116828,
+          "splits": 0,
+          "mean_model_calls": 1.6,
+          "partial_disclosure_pass": 1,
+          "partial_disclosure_cases": 2,
+          "mean_input_tokens": 1929,
+          "mean_output_tokens": 53.13333333333333
+        }
+      },
+      "paired": {
+        "gains": [
+          "W01",
+          "W06",
+          "W07"
+        ],
+        "losses": []
+      },
+      "fully_supported": {
+        "fact_coverage": {
+          "questions": 7,
+          "answerable": 7,
+          "route_pass": 7,
+          "evidence_recall": 1,
+          "evidence_complete": 7,
+          "citation_coverage": 1,
+          "answer_complete": 7,
+          "source_fidelity_pass": 7,
+          "factual_answers": 7,
+          "clarification_pass": 0,
+          "clarification_cases": 0,
+          "errors": 0,
+          "mean_seconds": 4.519798128599567,
+          "max_seconds": 5.0349135000724345,
+          "p95_seconds": 5.0349135000724345,
+          "splits": 0,
+          "mean_model_calls": 3,
+          "partial_disclosure_pass": 0,
+          "partial_disclosure_cases": 0,
+          "mean_input_tokens": 10013.285714285714,
+          "mean_output_tokens": 164.57142857142858
+        },
+        "main": {
+          "questions": 7,
+          "answerable": 7,
+          "route_pass": 6,
+          "evidence_recall": 0.7857142857142857,
+          "evidence_complete": 4,
+          "citation_coverage": 0.7142857142857143,
+          "answer_complete": 4,
+          "source_fidelity_pass": 6,
+          "factual_answers": 6,
+          "clarification_pass": 0,
+          "clarification_cases": 0,
+          "errors": 0,
+          "mean_seconds": 2.6500137571711093,
+          "max_seconds": 3.325908200116828,
+          "p95_seconds": 3.325908200116828,
+          "splits": 0,
+          "mean_model_calls": 2,
+          "partial_disclosure_pass": 0,
+          "partial_disclosure_cases": 0,
+          "mean_input_tokens": 3034.5714285714284,
+          "mean_output_tokens": 74.57142857142857
+        }
+      },
+      "suite_sha256": "0f3816313bdf327c9aba4b63ce315701d5d5cdf740da15bbf92e70497525546c",
+      "suite_canonical_sha256": "bd5d48ffbf4e55d2ccc0b7dc97d6a53998edacd9783f9f1e0ca4bb69f5ad9c36"
+    },
+    {
+      "suite": "holdout_15_pass_2",
+      "summary": {
+        "fact_coverage": {
+          "questions": 15,
+          "answerable": 9,
+          "route_pass": 15,
+          "evidence_recall": 1,
+          "evidence_complete": 9,
+          "citation_coverage": 1,
+          "answer_complete": 9,
+          "source_fidelity_pass": 9,
+          "factual_answers": 9,
+          "clarification_pass": 3,
+          "clarification_cases": 3,
+          "errors": 0,
+          "mean_seconds": 3.246786933314676,
+          "max_seconds": 5.782573400065303,
+          "p95_seconds": 5.782573400065303,
+          "splits": 0,
+          "mean_model_calls": 2.2,
+          "partial_disclosure_pass": 2,
+          "partial_disclosure_cases": 2,
+          "mean_input_tokens": 6259.466666666666,
+          "mean_output_tokens": 124.53333333333333
+        },
+        "main": {
+          "questions": 15,
+          "answerable": 9,
+          "route_pass": 14,
+          "evidence_recall": 0.8333333333333334,
+          "evidence_complete": 6,
+          "citation_coverage": 0.7777777777777778,
+          "answer_complete": 6,
+          "source_fidelity_pass": 8,
+          "factual_answers": 8,
+          "clarification_pass": 1,
+          "clarification_cases": 3,
+          "errors": 0,
+          "mean_seconds": 1.9345657666834692,
+          "max_seconds": 3.887394200079143,
+          "p95_seconds": 3.887394200079143,
+          "splits": 0,
+          "mean_model_calls": 1.6,
+          "partial_disclosure_pass": 1,
+          "partial_disclosure_cases": 2,
+          "mean_input_tokens": 1928.6,
+          "mean_output_tokens": 69.8
+        }
+      },
+      "paired": {
+        "gains": [
+          "W01",
+          "W06",
+          "W07"
+        ],
+        "losses": []
+      },
+      "fully_supported": {
+        "fact_coverage": {
+          "questions": 7,
+          "answerable": 7,
+          "route_pass": 7,
+          "evidence_recall": 1,
+          "evidence_complete": 7,
+          "citation_coverage": 1,
+          "answer_complete": 7,
+          "source_fidelity_pass": 7,
+          "factual_answers": 7,
+          "clarification_pass": 0,
+          "clarification_cases": 0,
+          "errors": 0,
+          "mean_seconds": 4.920137642882764,
+          "max_seconds": 5.782573400065303,
+          "p95_seconds": 5.782573400065303,
+          "splits": 0,
+          "mean_model_calls": 3,
+          "partial_disclosure_pass": 0,
+          "partial_disclosure_cases": 0,
+          "mean_input_tokens": 9881.285714285714,
+          "mean_output_tokens": 169.57142857142858
+        },
+        "main": {
+          "questions": 7,
+          "answerable": 7,
+          "route_pass": 6,
+          "evidence_recall": 0.7857142857142857,
+          "evidence_complete": 4,
+          "citation_coverage": 0.7142857142857143,
+          "answer_complete": 4,
+          "source_fidelity_pass": 6,
+          "factual_answers": 6,
+          "clarification_pass": 0,
+          "clarification_cases": 0,
+          "errors": 0,
+          "mean_seconds": 2.63344114283765,
+          "max_seconds": 3.887394200079143,
+          "p95_seconds": 3.887394200079143,
+          "splits": 0,
+          "mean_model_calls": 2,
+          "partial_disclosure_pass": 0,
+          "partial_disclosure_cases": 0,
+          "mean_input_tokens": 3034,
+          "mean_output_tokens": 90.71428571428571
+        }
+      },
+      "suite_sha256": "0f3816313bdf327c9aba4b63ce315701d5d5cdf740da15bbf92e70497525546c",
+      "suite_canonical_sha256": "bd5d48ffbf4e55d2ccc0b7dc97d6a53998edacd9783f9f1e0ca4bb69f5ad9c36"
+    }
+  ],
+  "failures": [
+    {
+      "suite": "old_50_regression",
+      "id": "X02",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "separate extended sick leave"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "789fd9e16a4cec2c0077",
+        "ef98bd7179582bd2c062"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "old_50_regression",
+      "id": "X02",
+      "variant": "fact_coverage",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "separate extended sick leave"
+      ],
+      "coverage_check": [
+        {
+          "fact": "When to use regular sick time for short absences",
+          "complete": true,
+          "required_ids": [
+            "ef98bd7179582bd2c062"
+          ],
+          "selected_ids": [
+            "ef98bd7179582bd2c062"
+          ],
+          "proof_quotes": [
+            {
+              "id": "ef98bd7179582bd2c062",
+              "quote": "Notify your manager of your absence. Please note that you do not need to disclose any medical information (more information on communicating illness-related absence below)."
+            },
+            {
+              "id": "ef98bd7179582bd2c062",
+              "quote": "Enter the time away in Workday by selecting the label “Out Sick”"
+            },
+            {
+              "id": "ef98bd7179582bd2c062",
+              "quote": "Your sick time will automatically update in Time Off by Deel"
+            },
+            {
+              "id": "ef98bd7179582bd2c062",
+              "quote": "If your absence is less than 6 consecutive days, then you do not need to provide a sick note (unless your statutory reporting requirements state otherwise)"
+            }
+          ]
+        },
+        {
+          "fact": "When to use separate sick leave process for longer absences",
+          "complete": true,
+          "required_ids": [
+            "789fd9e16a4cec2c0077",
+            "b56727cc0f646c867a60"
+          ],
+          "selected_ids": [
+            "789fd9e16a4cec2c0077",
+            "b56727cc0f646c867a60"
+          ],
+          "proof_quotes": [
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "Sick absences that are 6 days or longer are considered a leave of absence ."
+            },
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "USA: Please submit your Leave request to Tilt (accessed through Okta). Once your request is submitted, it takes 2-5 business days to build your personalized leave plan. You will receive a notification when it is ready."
+            },
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "Notify the Absence Management Team by submitting a Compass ticket. This allows us to share more about the GitLab Sick Time Policy, review statutory benefits you may be eligible for, and walk you through any other next steps."
+            },
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "Enter the time away in Workday by selecting the label “Out Sick”. Note : the Absence Management team may need to edit your entries or replace the entry with a Leave Type on your behalf."
+            },
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "Eligibility for GitLab’s Sick Time policy will require team members to provide evidence, in accordance with local requirements, supporting the need for Sick Leave. Please be aware that the exact documentation required may vary by location (i.e. medical certificate, doctor’s note, fit note, etc.). Please review your employment contract or your country’s Sick Time policy to determine what documentation may be needed."
+            },
+            {
+              "id": "b56727cc0f646c867a60",
+              "quote": "Any medical related absence (for yourself or a family member) requiring you to be away from work for more than 5 days (either continuously or non-continuous but related to the same condition) must be reported to Tilt. You will be contacted within 24-48 business hours (whenever possible) and provided with information regarding your request.  If approved, please adjust your Slack status noting you are OOO."
+            }
+          ]
+        },
+        {
+          "fact": "Description of the separate sick leave process",
+          "complete": true,
+          "required_ids": [
+            "789fd9e16a4cec2c0077"
+          ],
+          "selected_ids": [
+            "789fd9e16a4cec2c0077"
+          ],
+          "proof_quotes": [
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "USA: Please submit your Leave request to Tilt (accessed through Okta). Once your request is submitted, it takes 2-5 business days to build your personalized leave plan. You will receive a notification when it is ready."
+            },
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "Notify the Absence Management Team by submitting a Compass ticket. This allows us to share more about the GitLab Sick Time Policy, review statutory benefits you may be eligible for, and walk you through any other next steps."
+            },
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "Enter the time away in Workday by selecting the label “Out Sick”. Note : the Absence Management team may need to edit your entries or replace the entry with a Leave Type on your behalf."
+            },
+            {
+              "id": "789fd9e16a4cec2c0077",
+              "quote": "Eligibility for GitLab’s Sick Time policy will require team members to provide evidence, in accordance with local requirements, supporting the need for Sick Leave. Please be aware that the exact documentation required may vary by location (i.e. medical certificate, doctor’s note, fit note, etc.). Please review your employment contract or your country’s Sick Time policy to determine what documentation may be needed."
+            }
+          ]
+        }
+      ],
+      "cited_ids": [
+        "789fd9e16a4cec2c0077",
+        "ef98bd7179582bd2c062",
+        "b56727cc0f646c867a60"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "old_50_regression",
+      "id": "X04",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "time off versus leave definition"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "0a12a1e3167bcb043509",
+        "9785d0a9910509457e09"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "old_50_regression",
+      "id": "H02",
+      "variant": "main",
+      "problems": [
+        "response type",
+        "expected evidence missing"
+      ],
+      "missing": [
+        "Whoâ€™s Out and channel lookup"
+      ],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "old_50_regression",
+      "id": "H03",
+      "variant": "main",
+      "problems": [
+        "response type",
+        "expected evidence missing"
+      ],
+      "missing": [
+        "bereavement pay",
+        "counseling resources"
+      ],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "old_50_regression",
+      "id": "H04",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "older vacation correction"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "8848a6de9954e4eac33f"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "old_50_regression",
+      "id": "H05",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "work handoff",
+        "Slack team availability"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "a1ebc9bf91af62f4fdbb",
+        "735dc3823ab47cc22291",
+        "585238104ae7a699e8bb"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "old_50_regression",
+      "id": "H06",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "discretion over medical information"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "0a12a1e3167bcb043509",
+        "8b719cb52a7186abdf0c",
+        "9785d0a9910509457e09"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "old_50_regression",
+      "id": "H08",
+      "variant": "main",
+      "problems": [
+        "missing or repeated clarification field"
+      ],
+      "missing": [],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "old_50_regression",
+      "id": "F01",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "bereavement extension contacts"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "0da635632c3bb66e5df2"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "old_50_regression",
+      "id": "F02",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "U.S. FMLA payroll review"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "201a09911741cd3b2c5b",
+        "49ab517bb3135ea3c1e2"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "old_50_regression",
+      "id": "F04",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "caregiver statutory reporting priority"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "9cf79078f4f1919f4ea5",
+        "645261581f063e3d2e01"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "old_50_regression",
+      "id": "N09",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "equity caveats"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "fe5642663199b00975ab",
+        "13ff238f8b0ccc6d3bf5"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "old_50_regression",
+      "id": "N10",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "jury documentation"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "b13732b5ffca7ba5fcea",
+        "e37fb29b3a2fbbdf080f"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "old_50_regression",
+      "id": "N14",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "terminology"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "0ea959acc3590d928c7c",
+        "c2a523158de67db48fc7"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U19",
+      "variant": "main",
+      "problems": [
+        "response type",
+        "expected evidence missing",
+        "ValueError"
+      ],
+      "missing": [
+        "employer three-business-day return",
+        "Tilt administrator and NYLife carrier"
+      ],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U20",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "NYPFL employee health contribution"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "8b719cb52a7186abdf0c",
+        "fabbb9a0ee6536c71a99"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U22",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "own military orders process"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "9a5c05a766a9c1a6b39e"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U24",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "military escalator position and exceptions"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "a8d3f5b3131849581f2b"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U24",
+      "variant": "fact_coverage",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "military escalator position and exceptions"
+      ],
+      "coverage_check": [
+        {
+          "fact": "Returning-position rules for CFRA leave",
+          "complete": true,
+          "required_ids": [
+            "a8d3f5b3131849581f2b"
+          ],
+          "selected_ids": [
+            "a8d3f5b3131849581f2b"
+          ],
+          "proof_quotes": [
+            {
+              "id": "a8d3f5b3131849581f2b",
+              "quote": "Job Reinstatement"
+            },
+            {
+              "id": "a8d3f5b3131849581f2b",
+              "quote": "Under most circumstances, team members will be reinstated to the same position they held at the time of the leave or to an equivalent position with equivalent pay, benefits and other terms and conditions of employment. If a team member becomes unqualified during CFRA leave as a result of not attending a necessary course, or renewing a license, the team member will be given a reasonable opportunity to fulfill those conditions upon returning to work. Further, the Company may grant a team member’s request to work a different shift, in a different or better position, or in a different location, that is better suited to the team member’s personal needs upon returning from CFRA leave. The Company will also consider a reasonable accommodation under the FEHA if the team member is returning from CFRA leave for their own serious health condition. However, team members have no greater right to reinstatement than if they had been continuously employed rather than taken leave. For example, if a team member would have been laid off or the team member’s position would have been eliminated even if they had not gone on leave, then the team member will not be entitled to reinstatement. However, if a team member has been replaced or the team member’s position was restructured to accommodate the team member’s absence, the team member is entitled to reinstatement. The Company will not limit or deny reinstatement from CFRA leave on the basis that an employee is considered a “key employee” under the FMLA."
+            }
+          ]
+        },
+        {
+          "fact": "Exceptions to returning-position rules for CFRA leave",
+          "complete": true,
+          "required_ids": [
+            "a8d3f5b3131849581f2b"
+          ],
+          "selected_ids": [
+            "a8d3f5b3131849581f2b"
+          ],
+          "proof_quotes": [
+            {
+              "id": "a8d3f5b3131849581f2b",
+              "quote": "Under most circumstances, team members will be reinstated to the same position they held at the time of the leave or to an equivalent position with equivalent pay, benefits and other terms and conditions of employment. If a team member becomes unqualified during CFRA leave as a result of not attending a necessary course, or renewing a license, the team member will be given a reasonable opportunity to fulfill those conditions upon returning to work. Further, the Company may grant a team member’s request to work a different shift, in a different or better position, or in a different location, that is better suited to the team member’s personal needs upon returning from CFRA leave. The Company will also consider a reasonable accommodation under the FEHA if the team member is returning from CFRA leave for their own serious health condition. However, team members have no greater right to reinstatement than if they had been continuously employed rather than taken leave. For example, if a team member would have been laid off or the team member’s position would have been eliminated even if they had not gone on leave, then the team member will not be entitled to reinstatement. However, if a team member has been replaced or the team member’s position was restructured to accommodate the team member’s absence, the team member is entitled to reinstatement. The Company will not limit or deny reinstatement from CFRA leave on the basis that an employee is considered a “key employee” under the FMLA."
+            }
+          ]
+        },
+        {
+          "fact": "Returning-position rules for global military leave",
+          "complete": false,
+          "required_ids": [
+            "a13578384b6fa07b1760"
+          ],
+          "selected_ids": [
+            "a13578384b6fa07b1760"
+          ],
+          "proof_quotes": [
+            {
+              "id": "a13578384b6fa07b1760",
+              "quote": "No changes will be made to the team member’s job, pay, or benefits and team members will be eligible to return to their next working shift after their military service ends."
+            }
+          ]
+        },
+        {
+          "fact": "Exceptions to returning-position rules for global military leave",
+          "complete": false,
+          "required_ids": [
+            "a8d3f5b3131849581f2b"
+          ],
+          "selected_ids": [
+            "a8d3f5b3131849581f2b"
+          ],
+          "proof_quotes": [
+            {
+              "id": "a8d3f5b3131849581f2b",
+              "quote": "Under most circumstances, team members will be reinstated to the same position they held at the time of the leave or to an equivalent position with equivalent pay, benefits and other terms and conditions of employment. If a team member becomes unqualified during CFRA leave as a result of not attending a necessary course, or renewing a license, the team member will be given a reasonable opportunity to fulfill those conditions upon returning to work. Further, the Company may grant a team member’s request to work a different shift, in a different or better position, or in a different location, that is better suited to the team member’s personal needs upon returning from CFRA leave. The Company will also consider a reasonable accommodation under the FEHA if the team member is returning from CFRA leave for their own serious health condition. However, team members have no greater right to reinstatement than if they had been continuously employed rather than taken leave. For example, if a team member would have been laid off or the team member’s position would have been eliminated even if they had not gone on leave, then the team member will not be entitled to reinstatement. However, if a team member has been replaced or the team member’s position was restructured to accommodate the team member’s absence, the team member is entitled to reinstatement. The Company will not limit or deny reinstatement from CFRA leave on the basis that an employee is considered a “key employee” under the FMLA."
+            }
+          ]
+        }
+      ],
+      "cited_ids": [
+        "a8d3f5b3131849581f2b",
+        "a13578384b6fa07b1760"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U25",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "interference complaint contact"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "147c5e0e55d0b518f340"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U28",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "meeting cancellation or coverage"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "735dc3823ab47cc22291",
+        "d05b19a24c3cb37d4904"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U29",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "backup and work transition",
+        "CFRA paid benefits cannot extend entitlement"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "532979b66ff97779022a",
+        "80617b2289a00de51cd7",
+        "27e14f045afb3c93a1ae"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U30",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "Slack availability lookup"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "9785d0a9910509457e09",
+        "313658e420859d0ddb6f",
+        "f9a98d2b47602c1bb256"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U32",
+      "variant": "main",
+      "problems": [
+        "partial disclosure"
+      ],
+      "missing": [],
+      "coverage_check": [],
+      "cited_ids": [
+        "9785d0a9910509457e09"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U33",
+      "variant": "main",
+      "problems": [
+        "response type",
+        "partial disclosure",
+        "expected evidence missing"
+      ],
+      "missing": [
+        "supported manager medical privacy"
+      ],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U34",
+      "variant": "main",
+      "problems": [
+        "partial disclosure"
+      ],
+      "missing": [],
+      "coverage_check": [],
+      "cited_ids": [
+        "7664c4d08fab9a253ca5"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U36",
+      "variant": "main",
+      "problems": [
+        "missing or repeated clarification field"
+      ],
+      "missing": [],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U38",
+      "variant": "main",
+      "problems": [
+        "missing or repeated clarification field"
+      ],
+      "missing": [],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U39",
+      "variant": "main",
+      "problems": [
+        "missing or repeated clarification field"
+      ],
+      "missing": [],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U40",
+      "variant": "main",
+      "problems": [
+        "missing or repeated clarification field"
+      ],
+      "missing": [],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "U41",
+      "variant": "main",
+      "problems": [
+        "missing or repeated clarification field"
+      ],
+      "missing": [],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "V08",
+      "variant": "main",
+      "problems": [
+        "response type",
+        "expected evidence missing"
+      ],
+      "missing": [
+        "each-parent CFRA entitlement"
+      ],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "V16",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "GiveLab program"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "0ea959acc3590d928c7c"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "V17",
+      "variant": "fact_coverage",
+      "problems": [
+        "response type",
+        "expected evidence missing"
+      ],
+      "missing": [
+        "extended sick routes",
+        "extended caregiver routes",
+        "sick statutory reporting priority",
+        "caregiver statutory reporting priority"
+      ],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "validation_50_retest",
+      "id": "V17",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "sick statutory reporting priority"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "4093d053f05153fb4e90",
+        "789fd9e16a4cec2c0077",
+        "49ab517bb3135ea3c1e2"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "holdout_15_pass_1",
+      "id": "W01",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "own military Workday entry"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "f86b760d3d883933e888"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "holdout_15_pass_1",
+      "id": "W06",
+      "variant": "main",
+      "problems": [
+        "response type",
+        "expected evidence missing"
+      ],
+      "missing": [
+        "Colorado voting-leave table",
+        "state and GitLab concurrency"
+      ],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "holdout_15_pass_1",
+      "id": "W07",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "CFRA delay/denial and unusual-circumstances caveat"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "738f2b7f9a009472ada7",
+        "0a1e4e2dd7429467ae17"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "holdout_15_pass_1",
+      "id": "W09",
+      "variant": "main",
+      "problems": [
+        "partial disclosure"
+      ],
+      "missing": [],
+      "coverage_check": [],
+      "cited_ids": [
+        "f9a98d2b47602c1bb256",
+        "735dc3823ab47cc22291"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "holdout_15_pass_1",
+      "id": "W10",
+      "variant": "main",
+      "problems": [
+        "missing or repeated clarification field"
+      ],
+      "missing": [],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "holdout_15_pass_1",
+      "id": "W11",
+      "variant": "main",
+      "problems": [
+        "missing or repeated clarification field"
+      ],
+      "missing": [],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "holdout_15_pass_2",
+      "id": "W01",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "own military Workday entry"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "f86b760d3d883933e888"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "holdout_15_pass_2",
+      "id": "W06",
+      "variant": "main",
+      "problems": [
+        "response type",
+        "expected evidence missing"
+      ],
+      "missing": [
+        "Colorado voting-leave table",
+        "state and GitLab concurrency"
+      ],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "holdout_15_pass_2",
+      "id": "W07",
+      "variant": "main",
+      "problems": [
+        "expected evidence missing"
+      ],
+      "missing": [
+        "CFRA delay/denial and unusual-circumstances caveat"
+      ],
+      "coverage_check": [],
+      "cited_ids": [
+        "738f2b7f9a009472ada7",
+        "0a1e4e2dd7429467ae17"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "holdout_15_pass_2",
+      "id": "W09",
+      "variant": "main",
+      "problems": [
+        "partial disclosure"
+      ],
+      "missing": [],
+      "coverage_check": [],
+      "cited_ids": [
+        "f9a98d2b47602c1bb256",
+        "735dc3823ab47cc22291"
+      ],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "holdout_15_pass_2",
+      "id": "W10",
+      "variant": "main",
+      "problems": [
+        "missing or repeated clarification field"
+      ],
+      "missing": [],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    },
+    {
+      "suite": "holdout_15_pass_2",
+      "id": "W11",
+      "variant": "main",
+      "problems": [
+        "missing or repeated clarification field"
+      ],
+      "missing": [],
+      "coverage_check": [],
+      "cited_ids": [],
+      "expected_missing_in_candidate_pool": []
+    }
+  ],
+  "assessment": {
+    "unmerged": true,
+    "holdout_complete_supported_evidence": true,
+    "holdout_clarification_all_pass": true,
+    "holdout_partial_disclosure_all_pass": true,
+    "source_fidelity_all_pass": true,
+    "holdout_p95_below_ten_seconds": true,
+    "holdout_no_complete_citation_losses": true
+  },
+  "before_verifier_development": {
+    "source_hashes": {
+      "rag.py": "efde060cb33faa043750268ffe4054732ae037ef19ee6085f8d6dd39a402646d",
+      "evidence.py": "fa4e36e408fa475bf7548fd7a259d70cfa3192d1ae2a938b483cdbf6d21cb3e6",
+      "clarification.py": "0121bada01a47dcbca8b502eafc0777bb868fae031026e36101891af6003c6eb"
+    },
+    "summary": {
+      "fact_coverage": {
+        "questions": 50,
+        "answerable": 34,
+        "route_pass": 50,
+        "evidence_recall": 1,
+        "evidence_complete": 34,
+        "citation_coverage": 1,
+        "answer_complete": 34,
+        "source_fidelity_pass": 34,
+        "factual_answers": 34,
+        "clarification_pass": 6,
+        "clarification_cases": 8,
+        "errors": 0,
+        "mean_seconds": 2.8405680039990693,
+        "max_seconds": 5.877407900057733,
+        "p95_seconds": 4.666057200171053,
+        "splits": 0,
+        "mean_model_calls": 1.7,
+        "partial_disclosure_pass": 3,
+        "partial_disclosure_cases": 4,
+        "mean_input_tokens": 5640.44,
+        "mean_output_tokens": 98.9
+      },
+      "main": {
+        "questions": 50,
+        "answerable": 34,
+        "route_pass": 47,
+        "evidence_recall": 0.8063725490196079,
+        "evidence_complete": 23,
+        "citation_coverage": 0.7916666666666666,
+        "answer_complete": 23,
+        "source_fidelity_pass": 31,
+        "factual_answers": 31,
+        "clarification_pass": 3,
+        "clarification_cases": 8,
+        "errors": 0,
+        "mean_seconds": 2.0420616480056197,
+        "max_seconds": 4.732948999851942,
+        "p95_seconds": 4.248158499831334,
+        "splits": 0,
+        "mean_model_calls": 1.7,
+        "partial_disclosure_pass": 1,
+        "partial_disclosure_cases": 4,
+        "mean_input_tokens": 2183.72,
+        "mean_output_tokens": 71.36
+      }
+    },
+    "note": "Fresh for b5ef676, then used as development data for verifier and repeated-reason fixes."
+  },
+  "targeted_followup": {
+    "summary": {
+      "fact_coverage": {
+        "questions": 1,
+        "answerable": 1,
+        "route_pass": 1,
+        "evidence_recall": 0.75,
+        "evidence_complete": 0,
+        "citation_coverage": 0.75,
+        "answer_complete": 0,
+        "source_fidelity_pass": 1,
+        "factual_answers": 1,
+        "clarification_pass": 0,
+        "clarification_cases": 0,
+        "errors": 0,
+        "mean_seconds": 12.193552300101146,
+        "max_seconds": 12.193552300101146,
+        "p95_seconds": 12.193552300101146,
+        "splits": 0,
+        "mean_model_calls": 3,
+        "partial_disclosure_pass": 0,
+        "partial_disclosure_cases": 0,
+        "mean_input_tokens": 8320,
+        "mean_output_tokens": 527
+      },
+      "main": {
+        "questions": 1,
+        "answerable": 1,
+        "route_pass": 1,
+        "evidence_recall": 0.75,
+        "evidence_complete": 0,
+        "citation_coverage": 0.75,
+        "answer_complete": 0,
+        "source_fidelity_pass": 1,
+        "factual_answers": 1,
+        "clarification_pass": 0,
+        "clarification_cases": 0,
+        "errors": 0,
+        "mean_seconds": 5.317528699990362,
+        "max_seconds": 5.317528699990362,
+        "p95_seconds": 5.317528699990362,
+        "splits": 0,
+        "mean_model_calls": 2,
+        "partial_disclosure_pass": 0,
+        "partial_disclosure_cases": 0,
+        "mean_input_tokens": 2427,
+        "mean_output_tokens": 177
+      }
+    },
+    "source_hashes": {
+      "rag.py": "af8e8d7ee1c33868e16c4fd0b92f5b98b10cce79ff8c5b7291ef912170cf0a83",
+      "evidence.py": "90f732a8fe1066ea9deff7697104f12c5c92e10a85a6d93e489dccf8af46cc29",
+      "clarification.py": "d774eb395cbdb591eb72b2a9a5d3247cf7bf851a880417705e681fdd22b38499"
+    },
+    "note": "Separate post-comparison V17 guard check. Not included in the 260-run totals. Routing fixed; caregiver evidence still incomplete."
+  }
+}

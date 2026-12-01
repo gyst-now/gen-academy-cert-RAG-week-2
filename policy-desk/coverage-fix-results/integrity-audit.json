@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "cases": 262,
+    "factual_responses": 170,
+    "exact_snapshot_excerpts": 352,
+    "proof_references": 409,
+    "candidate_incomplete_with_notice": 15
+  },
+  "issues": [],
+  "passed": true,
+  "note": "Mechanical excerpt/proof bounds and partial-disclosure audit, not independent adjudication of policy applicability."
+}
