@@ -52,6 +52,10 @@ def summarize(rows):
             mean_seconds=mean(times), max_seconds=max(times), p95_seconds=times[max(0, int(.95*len(times)+.999)-1)],
             splits=sum(bool(r.get('subqueries')) for r in selected),
             mean_model_calls=mean(r.get('model_calls',0) for r in selected),
+            partial_disclosure_pass=sum(r.get('partial_pass') is True for r in selected),
+            partial_disclosure_cases=sum('expected_partial' in r for r in selected),
+            mean_input_tokens=mean(r.get('input_tokens',0) for r in selected),
+            mean_output_tokens=mean(r.get('output_tokens',0) for r in selected),
         )
     return summaries
 
@@ -65,14 +69,20 @@ def main():
     parser.add_argument('--ids',nargs='*')
     parser.add_argument('--resume',action='store_true')
     parser.add_argument('--order-offset',type=int,default=0)
+    parser.add_argument('--suite',type=Path,default=Path(__file__).with_name('eval_50.json'))
+    parser.add_argument('--variants',nargs='+',default=['main','hybrid_split','dense_split'])
     args=parser.parse_args()
     load_dotenv(args.env)
     os.environ['POLICY_STORE']='supabase'
     os.environ['POLICY_RERANK']='0'
     import rag
     baseline=load_module('main_baseline_rag',args.baseline/'rag.py')
-    variants={'main':(baseline,'hybrid'),'hybrid_split':(rag,'hybrid_split'),'dense_split':(rag,'dense_split')}
-    cases_path=Path(__file__).with_name('eval_50.json')
+    available={'main':(baseline,'hybrid'),'hybrid_split':(rag,'hybrid_split'),
+               'dense_split':(rag,'dense_split'),'fact_coverage':(rag,'fact_coverage')}
+    if not set(args.variants)<=available.keys() or len(set(args.variants))!=len(args.variants):
+        parser.error('Unknown or duplicate evaluation variant')
+    variants={name:available[name] for name in args.variants}
+    cases_path=args.suite
     cases=json.loads(cases_path.read_text(encoding='utf-8'))
     if args.ids: cases=[c for c in cases if c['id'] in args.ids]
     snapshot=json.loads(args.snapshot.read_text(encoding='utf-8'))
@@ -83,29 +93,37 @@ def main():
                 snapshot_sha256=hashlib.sha256(args.snapshot.read_bytes()).hexdigest(),
                 k=5,chat_model=os.environ['CHAT_MODEL'],embed_model=os.environ['EMBED_MODEL'],
                 order_offset=args.order_offset,
+                variants=args.variants,
+                suite_canonical_sha256=hashlib.sha256(json.dumps(json.loads(cases_path.read_text(encoding='utf-8')),sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
+                treatment_source_sha256={name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+                                         for name in ('rag.py','evidence.py','clarification.py')},
                 timing='Sequential in-process graph calls, rotated variant order; includes model and database networking; excludes HTTP app transport and cold startup.',cases=[])
     if args.resume and args.output.exists():
         previous=json.loads(args.output.read_text(encoding='utf-8'))
-        for key in ('baseline_commit','suite_sha256','snapshot_sha256','chat_model','embed_model','order_offset'):
+        for key in ('baseline_commit','suite_sha256','snapshot_sha256','chat_model','embed_model','order_offset','variants','treatment_source_sha256'):
             if previous.get(key,0 if key=='order_offset' else None)!=report[key]:
                 parser.error(f'Resume provenance mismatch: {key}')
         report=previous
     done={(r['id'],r['variant']) for r in report['cases']}
     for position,case in enumerate(cases):
         names=list(variants)
-        offset=(position+args.order_offset)%3
+        offset=(position+args.order_offset)%len(names)
         names=names[offset:]+names[:offset]
         for name in names:
             if (case['id'],name) in done: continue
             module,variant=variants[name]
             os.environ['POLICY_RETRIEVAL_VARIANT']=variant
-            row={**case,'variant':name,'subqueries':[],'model_calls':0}
+            row={**case,'variant':name,'subqueries':[],'model_calls':0,'input_tokens':0,'output_tokens':0}
             original_subqueries=module.subqueries
             original_model=module.chat_model
             class CountingModel:
                 def invoke(self,messages):
                     row['model_calls']+=1
-                    return original_model().invoke(messages)
+                    reply=original_model().invoke(messages)
+                    usage=getattr(reply,'usage_metadata',None) or {}
+                    row['input_tokens']+=usage.get('input_tokens',0)
+                    row['output_tokens']+=usage.get('output_tokens',0)
+                    return reply
             def capture(query):
                 parts=original_subqueries(query)
                 row['subqueries']=parts
@@ -118,7 +136,11 @@ def main():
                 response=result['response']
                 row.update(response=response,routing=result['routing'].model_dump(),
                            retrieved=[{'id':d.id,'source':d.metadata['source'],'section':d.metadata['section']} for d in result.get('documents',[])],cited=response['sources'])
+                for key in ('coverage_check','candidate_count','candidate_ids','evidence_queries','selection_invalid','clarification_context'):
+                    if key in result:row[key]=result[key]
                 row['route_pass']=response['status']==case['expected_status']
+                if 'expected_partial' in case:
+                    row['partial_pass']=(response['status']=='answered' and ('do not verify the remaining part' in response['answer'])==case['expected_partial'])
                 if 'required_fields' in case:
                     missing=set(result['routing'].missing_details)
                     row['clarification_pass']=(response['status']=='clarify' and set(case['required_fields'])<=missing and missing.isdisjoint(case.get('forbidden_fields',[])))
