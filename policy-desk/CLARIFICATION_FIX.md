@@ -11,8 +11,10 @@ The JavaScript asset URL was versioned so reloading fetches the corrected client
 Validation before staging:
 
 - Four API regressions reproduced the repeated prompt before the repair and passed afterward.
-- All 17 grounding and conversation tests passed, including retained reasons, free-text replies, refusal, country/state precision, safety priority and observed model JSON normalization.
+- All 19 grounding and conversation tests passed, including retained reasons, free-text replies, refusal, country/state precision, safety priority and observed model JSON normalization.
 - Four real-model graph conversations using Illinois finished with cited answers: vacation, life-saving surgery, caring for a sick relative and declining a reason.
 - A real Edge browser against the local app completed the three reported Illinois cases through the actual UI, API, model and database. It verified the browser passed the clarification context and the final response did not repeat the prompt.
 
 Run `python -m unittest test_grounding test_conversation` to repeat the deterministic regressions. This hotfix changes conversation handling only; it does not merge the question-splitting experiment or change retrieval, embeddings, corpus or schema. It does not claim perfect policy coverage.
+
+Staging additionally exposed the same loop in the legacy two-field request format. The fallback now accepts a substantive reason-only reply without the new context field; duration-only replies remain unresolved rather than being mistaken for a reason. Two additional regressions cover those paths.

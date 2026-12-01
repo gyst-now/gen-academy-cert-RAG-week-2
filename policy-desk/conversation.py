@@ -20,6 +20,16 @@ DECLINE = re.compile(r"\b(?:don't|do not|won't|will not|would rather not|prefer 
                      r"\b(?:reason|details?)\b.{0,20}\b(?:private|confidential|personal)\b",re.I)
 UNCERTAIN = re.compile(r"^(?:yes|no|ok(?:ay)?|not sure|I don't know|I do not know|why|what do you mean)[.!?]*$",re.I)
 QUESTION = re.compile(r"^(?:what|why|where|when|who|how|could you|can you|do I|am I)\b",re.I)
+DURATION_WORDS = set(('i we my our need needs want wants would like am taking take to be away '
+                      'for a an the leave absence off work it is will about roughly days day weeks '
+                      'week months month hours hour one two three four five six seven eight nine '
+                      'ten eleven twelve fourteen twenty thirty').split())
+US_STATES = set(('Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|'
+    'Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|'
+    'Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|'
+    'New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|'
+    'Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|'
+    'West Virginia|Wisconsin|Wyoming|District of Columbia').casefold().split('|'))
 
 
 def reconcile(state, routing):
@@ -39,10 +49,16 @@ def reconcile(state, routing):
         reason=routing.leave_reason
     # A reply to a reason-only prompt is itself the reason. Do not depend on a
     # keyword whitelist (family obligations and other free-text answers count).
-    location_only=bool(jurisdiction and current.rstrip('.!').casefold()==jurisdiction.rstrip('.!').casefold())
-    if (previous.missing_details==['leave_reason'] and not declined and not reason
+    location_only=(current.rstrip('.!').casefold() in US_STATES
+        or bool(jurisdiction and current.rstrip('.!').casefold()==jurisdiction.rstrip('.!').casefold()))
+    legacy_reason_reply=(not state.get('clarification_context') and state.get('previous_question')
+                         and routing.missing_details==['leave_reason'])
+    words=re.findall(r'[a-z]+',current.lower())
+    duration_only=bool(re.search(r'\b(?:days?|weeks?|months?|hours?)\b',current,re.I)
+                       and all(word in DURATION_WORDS for word in words))
+    if ((previous.missing_details==['leave_reason'] or legacy_reason_reply) and not declined and not reason
             and not location_only and not UNCERTAIN.fullmatch(current)
-            and not QUESTION.search(current) and not current.endswith('?')):
+            and not duration_only and not QUESTION.search(current) and not current.endswith('?')):
         reason=current
     missing=list(dict.fromkeys(routing.missing_details))
     if reason or declined:

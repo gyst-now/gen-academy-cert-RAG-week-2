@@ -13,7 +13,7 @@ from conversation import reconcile
 
 
 class ConversationTests(unittest.TestCase):
-    def conversation(self, reason, supplied_reason="", declined=False):
+    def conversation(self, reason, supplied_reason="", declined=False, legacy=False):
         doc=Document(id="leave",page_content="Contact the Absence Management team for help with leave requests.",
                      metadata={"title":"Leave policy","section":"Requesting leave","scope":"US"})
         model=Mock()
@@ -37,7 +37,7 @@ class ConversationTests(unittest.TestCase):
                     'clarification_context':context},headers={'X-Demo-Access':'test'})
                 self.assertEqual(response.status_code,200,response.text)
                 data=response.json();responses.append(data)
-                context=data.get('clarification_context')
+                context=None if legacy else data.get('clarification_context')
                 previous=' '.join(filter(None,[previous,text])) if data['status']=='clarify' else None
         self.assertEqual(responses[0]['status'],'clarify')
         self.assertEqual(responses[1]['status'],'clarify')
@@ -53,6 +53,18 @@ class ConversationTests(unittest.TestCase):
 
     def test_arbitrary_reason_only_reply_is_accepted(self):
         self.conversation('An unexpected family obligation.')
+
+    def test_existing_browser_without_context_accepts_the_reason(self):
+        self.conversation('I need life saving surgery.',legacy=True)
+
+    def test_duration_only_reply_is_not_a_reason(self):
+        route=rag.Route(status='clarify',missing_details=['leave_reason'])
+        for text in ['Two weeks','14 days','I need two weeks off.']:
+            with self.subTest(text=text):
+                actual,context=reconcile({'question':text,'previous_question':'Which leave applies? Illinois',
+                    'clarification_context':{'missing_details':['leave_reason']}},route)
+                self.assertEqual(actual.status,'clarify')
+                self.assertEqual(context.leave_reason,'')
 
     def test_declining_reason_offers_general_information(self):
         result,_=self.conversation("I don't have to give a reason.",declined=True)
