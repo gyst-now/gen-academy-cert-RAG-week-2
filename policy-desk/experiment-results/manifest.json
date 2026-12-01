@@ -1,0 +1,20 @@
+{
+  "run-1.json": {
+    "bytes": 1054891,
+    "sha256": "ef29a71f24d7ea14a7a5d33ad3ac2b00bddef4bb5f21cfec3f6a79b26dc5cbc8",
+    "compressed_bytes": 62119,
+    "compressed_sha256": "9b36c2b4eb1c8e005f28d2e747f3dd02c2efd228da6973dfb0ce03f809a2bfc1"
+  },
+  "run-2.json": {
+    "bytes": 1022954,
+    "sha256": "f997d34b18d5deeb5c27cca33999e007db13c0ed7f580b7752195175d3653401",
+    "compressed_bytes": 61409,
+    "compressed_sha256": "9c4cec4b6547d3f57fcd2fe59320f00cb02605fdfb6793f017cc68edaaebeab1"
+  },
+  "frozen-snapshot.json": {
+    "bytes": 148351,
+    "sha256": "9d58177dcc97ded0395bcc6702550fd64cfc721ac665bba315eef12ed4adcc50",
+    "compressed_bytes": 34066,
+    "compressed_sha256": "18e0ea6085db90e1196854675c8c7693575cdf82099f1edcaece03b46fc2f4a1"
+  }
+}

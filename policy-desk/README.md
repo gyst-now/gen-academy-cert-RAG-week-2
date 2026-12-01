@@ -43,6 +43,8 @@ Deploy a preview through the Vercel dashboard or by running `vercel deploy` from
 
 ## Evaluation and demo
 
+The [50-question splitting experiment](QUESTION_SPLITTING_50.md) compares unchanged main with hybrid and dense question splitting over two complete passes. The expanded fixtures, per-chunk coverage labels, equivalent-source sensitivity review, raw results and failure analysis are kept separately from the historical 15-question results. The experiment leaves hybrid as the default; `POLICY_RETRIEVAL_VARIANT=hybrid_split` or `dense_split` opts into a treatment.
+
 Policy answers use source excerpts selected by the model and rendered verbatim by the server, with their section and scope. The server ignores model-written factual prose, validates citation indexes, and adds an explicit notice for partial answers. Clarification requests ask for the leave reason and jurisdiction when both are missing, and retain follow-up context. This preserves source conditions while leaving relevance, completeness, and corpus freshness to be evaluated separately. Run `python -m unittest test_grounding` for the answer-boundary regressions. Hosted `/api/status` also reports the deployed `POLICY_REVISION`.
 
 Run `uv run python evaluate.py` to measure retrieval. With a configured chat model, add `--generate` to score routing and citation coverage for the app's active variant. Review the factual claims against the cited excerpts for faithfulness. The detailed JSON goes to `data/evaluation.json`; the [evaluation report](EVALUATION.md) records the baseline and what remains to be measured.

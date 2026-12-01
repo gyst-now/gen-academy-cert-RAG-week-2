@@ -64,6 +64,7 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--ids',nargs='*')
     parser.add_argument('--resume',action='store_true')
+    parser.add_argument('--order-offset',type=int,default=0)
     args=parser.parse_args()
     load_dotenv(args.env)
     os.environ['POLICY_STORE']='supabase'
@@ -81,12 +82,19 @@ def main():
                 suite_sha256=hashlib.sha256(cases_path.read_bytes()).hexdigest(),
                 snapshot_sha256=hashlib.sha256(args.snapshot.read_bytes()).hexdigest(),
                 k=5,chat_model=os.environ['CHAT_MODEL'],embed_model=os.environ['EMBED_MODEL'],
+                order_offset=args.order_offset,
                 timing='Sequential in-process graph calls, rotated variant order; includes model and database networking; excludes HTTP app transport and cold startup.',cases=[])
-    if args.resume and args.output.exists(): report=json.loads(args.output.read_text(encoding='utf-8'))
+    if args.resume and args.output.exists():
+        previous=json.loads(args.output.read_text(encoding='utf-8'))
+        for key in ('baseline_commit','suite_sha256','snapshot_sha256','chat_model','embed_model','order_offset'):
+            if previous.get(key,0 if key=='order_offset' else None)!=report[key]:
+                parser.error(f'Resume provenance mismatch: {key}')
+        report=previous
     done={(r['id'],r['variant']) for r in report['cases']}
     for position,case in enumerate(cases):
         names=list(variants)
-        names=names[position%3:]+names[:position%3]
+        offset=(position+args.order_offset)%3
+        names=names[offset:]+names[:offset]
         for name in names:
             if (case['id'],name) in done: continue
             module,variant=variants[name]

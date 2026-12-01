@@ -1,0 +1,17 @@
+{
+  "description": "Exploratory label sensitivity review after pass 1. Adds semantically equivalent source chunks without changing frozen primary labels. Apply identically to every arm and pass. This is an agent source review, not independent policy-owner adjudication.",
+  "additions": {
+    "D04": {"summons documentation": ["e37fb29b3a2fbbdf080f"]},
+    "X02": {"separate extended sick leave": ["789fd9e16a4cec2c0077"]},
+    "X03": {"team communication": ["fc1568d8061b48a67423", "5ca7ad607281330f4acc"]},
+    "H01": {"older correction via People Connect": ["a377d7507add6cbf7ea2"]},
+    "H04": {"older vacation correction": ["a377d7507add6cbf7ea2"]},
+    "N10": {"jury documentation": ["e37fb29b3a2fbbdf080f"]}
+  },
+  "rationale": {
+    "D04 and N10": "The civic-obligations Request Process also explicitly identifies a copy of the summons as the required documentation.",
+    "X02": "The Time Off Types extended-sickness passage gives the six-day threshold and the actual separate leave request routes; the original Leave Types Sick Leave section is only a link to that fuller explanation.",
+    "X03": "The Workday overview explicitly requires advance notice to manager and team; the PTO protocols explicitly require manager discussion and team/stakeholder coordination.",
+    "H01 and H04": "The PTO entry instructions also explicitly direct corrections older than 30 days to People Connect via Compass."
+  }
+}
