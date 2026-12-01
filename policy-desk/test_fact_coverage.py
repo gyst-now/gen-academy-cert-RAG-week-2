@@ -125,6 +125,17 @@ class ClarificationTests(unittest.TestCase):
         updated,_=enforce_context({'question':'What eligibility criteria does the CFRA handbook section list?'},rag.Route(status='retrieve'))
         self.assertEqual(updated.status,'retrieve')
 
+    def test_named_policy_jurisdiction_is_not_a_missing_personal_location(self):
+        for question in ['What does the CFRA section say about pregnancy concurrency?',
+                         'What NYPFL eligibility waiting periods does the handbook give?',
+                         'What are our CFRA eligibility rules?',
+                         'How do I file a CFRA request?']:
+            with self.subTest(question=question):
+                updated,_=enforce_context({'question':question},rag.Route(status='clarify',
+                    missing_details=['jurisdiction','service'],jurisdiction_level='subdivision'))
+                self.assertEqual(updated.status,'retrieve')
+                self.assertEqual(updated.missing_details,[])
+
     def test_hours_prompt_preserves_already_supplied_employment_duration(self):
         state={'question':'I work in California, I live in California, and have been employed for two years. Am I eligible for CFRA to recover from surgery?'}
         updated,context=enforce_context(state,rag.Route(status='retrieve'))

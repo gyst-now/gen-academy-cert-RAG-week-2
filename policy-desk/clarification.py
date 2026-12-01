@@ -18,6 +18,8 @@ ABSENCE = re.compile(r"\b(?:leave|absence|off)\b", re.I)
 NAMED_REASON = re.compile(r"\b(?:sick|illness|medical|surgery|parental|bonding|birth|adopt\w*|"
                           r"caregiv\w*|bereavement|death|jury|military|vacation|volunteer|holiday)\b", re.I)
 ELIGIBILITY = re.compile(r"\b(?:eligible|eligibility|qualify|qualified|entitled|covered)\b|\bapply\s+to\s+me\b", re.I)
+SELF_ASSESSMENT = re.compile(r"\b(?:am I|are we|do I|do we|can I|can we|will I|will we|my|me|personally)\b", re.I)
+GENERAL_PROCEDURE = re.compile(r"\bhow\s+(?:do|can|should)\s+I\s+(?:file|submit|request|record|enter|apply)\b", re.I)
 
 
 def supplied_location(state, routing):
@@ -58,6 +60,7 @@ def enforce_context(state, routing):
     country, subdivision = supplied_location(state, routing)
     text = " ".join([state.get("previous_question", ""), state["question"]])
     personal = bool(PERSONAL.search(text))
+    assessment = bool(SELF_ASSESSMENT.search(text))
     choose = personal and bool(CHOOSE_LEAVE.search(text) and ABSENCE.search(text))
     state_rule = personal and bool(STATE_RULE.search(text))
     local_rule = personal and bool(LOCAL_RULE.search(text))
@@ -65,7 +68,15 @@ def enforce_context(state, routing):
     if state_rule or local_rule or choose:
         level = "subdivision"
     missing = list(dict.fromkeys(routing.missing_details))
-    named_eligibility = personal and ELIGIBILITY.search(text) and re.search(r"\b(?:CFRA|FMLA)\b", text, re.I)
+    named_policy = bool(re.search(r"\b(?:CFRA|FMLA|NYPFL)\b", text, re.I))
+    procedure = bool(GENERAL_PROCEDURE.search(text)) and not ELIGIBILITY.search(text)
+    general_named_policy = named_policy and (procedure or not assessment) and not (choose or state_rule or local_rule)
+    if general_named_policy:
+        # The policy's name supplies the scope of a general handbook lookup;
+        # its jurisdiction does not make the employee's location a prerequisite.
+        missing = []
+        level = "none"
+    named_eligibility = assessment and ELIGIBILITY.search(text) and re.search(r"\b(?:CFRA|FMLA)\b", text, re.I)
     residence_known = bool(re.search(r"\bI\s+(?:live|reside|live and work|work and live)\s+in\s+\w+|\bmy\s+residence\s+is\s+\w+", text, re.I))
     service_known = bool(re.search(r"\b(?:employed|employment|service|at GitLab|with GitLab)\b.{0,40}\b(?:\d+(?:[.,]\d+)?|one|two|three)\s+(?:months?|years?)\b", text, re.I))
     hours_known = bool(re.search(r"\b\d[\d,]*\s+(?:actual\s+)?hours?\b", text, re.I)
@@ -73,8 +84,12 @@ def enforce_context(state, routing):
     if named_eligibility:
         if not (service_known and hours_known) and "service" not in missing:
             missing.append("service")
+        elif service_known and hours_known and "service" in missing:
+            missing.remove("service")
         if re.search(r"\bCFRA\b", text, re.I) and not residence_known and "residence" not in missing:
             missing.append("residence")
+        elif residence_known and "residence" in missing:
+            missing.remove("residence")
     if choose and not NAMED_REASON.search(text) and "leave_reason" not in missing:
         missing.append("leave_reason")
     if (level == "subdivision" and not subdivision) or (level == "country" and not country):
@@ -82,7 +97,7 @@ def enforce_context(state, routing):
             missing.append("jurisdiction")
     elif subdivision and "jurisdiction" in missing:
         missing.remove("jurisdiction")
-    status = "clarify" if missing else ("retrieve" if routing.status == "clarify" and routing.missing_details else routing.status)
+    status = "clarify" if missing else ("retrieve" if routing.status == "clarify" and (routing.missing_details or general_named_policy) else routing.status)
     return routing.model_copy(update={"status": status, "missing_details": missing}), {
         "work_country": country, "work_subdivision": subdivision, "jurisdiction_level": level,
         "service_known": service_known, "hours_known": hours_known,

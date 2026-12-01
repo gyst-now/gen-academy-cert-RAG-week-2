@@ -16,7 +16,7 @@ This changes more than the previous splitting treatment: it adds a larger candid
 
 - Development pilots: only previously known failures from the old 50-question suite. Pilot results are excluded from the formal comparison.
 - Regression: all 50 old questions, one paired pass against main. Original labels and the separately documented equivalent-source sensitivity remain intact.
-- Fresh: `eval_fresh_50.json`, authored and frozen before first candidate evaluation. Fifty distinct new questions: 34 answerable (30 fully supported, 4 deliberately partly unsupported) and 16 routing cases. Eight require particular clarification fields. Two paired passes use alternating arm order. These are 50 distinct fresh questions, not 100 independent questions.
+- Fresh: `eval_validation_50.json`, frozen before its first candidate evaluation. Fifty distinct new questions: 34 answerable (30 fully supported, 4 deliberately partly unsupported) and 16 routing cases. Eight require particular clarification fields. Two paired passes use alternating arm order. These are 50 distinct fresh questions, not 100 independent questions.
 - Primary coverage measure: all labeled, supported evidence groups appear in final citations. For the four partial cases this only measures the supported part; correct disclosure of the unsupported part is scored separately.
 - Additional measures: retrieved evidence completeness, average required-evidence recall, response type, missing-field completeness, partial disclosure, source-text fidelity, provider errors, model calls, input/output tokens, mean and 95th-percentile graph time.
 - Source fidelity is not independent policy-owner adjudication of accuracy or applicability. Labels are agent-authored against the frozen snapshot. The snapshot is not refreshed during this comparison.
@@ -28,9 +28,13 @@ Before considering a later runtime merge, look for at least four additional comp
 ```powershell
 python -m unittest test_grounding test_splitting test_fact_coverage
 python evaluate_50.py --variants main fact_coverage --suite eval_50.json --env PATH_TO_ENV --snapshot PATH_TO_SNAPSHOT --baseline PATH_TO_UNCHANGED_MAIN --output data/coverage-fix-regression.json
-python evaluate_50.py --variants main fact_coverage --suite eval_fresh_50.json --env PATH_TO_ENV --snapshot PATH_TO_SNAPSHOT --baseline PATH_TO_UNCHANGED_MAIN --output data/coverage-fix-fresh-1.json
-python evaluate_50.py --variants main fact_coverage --suite eval_fresh_50.json --order-offset 1 --env PATH_TO_ENV --snapshot PATH_TO_SNAPSHOT --baseline PATH_TO_UNCHANGED_MAIN --output data/coverage-fix-fresh-2.json
+python evaluate_50.py --variants main fact_coverage --suite eval_validation_50.json --env PATH_TO_ENV --snapshot PATH_TO_SNAPSHOT --baseline PATH_TO_UNCHANGED_MAIN --output data/coverage-fix-fresh-1.json
+python evaluate_50.py --variants main fact_coverage --suite eval_validation_50.json --order-offset 1 --env PATH_TO_ENV --snapshot PATH_TO_SNAPSHOT --baseline PATH_TO_UNCHANGED_MAIN --output data/coverage-fix-fresh-2.json
 ```
+
+## Preflight correction and untouched replacement set
+
+The first fresh-set preflight reached U01–U18 and exposed an over-clarification bug: a named policy jurisdiction was treated as a missing personal work location during general handbook lookups. That preflight was stopped and excluded from the formal scores. Those 18 questions are development cases. The final set retains the untouched U19–U50 questions and adds 18 newly authored V01–V18 questions. Exact question text and labels are frozen in `eval_validation_50.json`. No final-set question was used to choose or tune this correction. The original preflight fixture and archived responses are retained for audit.
 
 ## Results
 
