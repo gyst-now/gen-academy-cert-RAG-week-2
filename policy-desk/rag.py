@@ -295,6 +295,11 @@ def route_question(state):
          "A reply supplies a previously missing field; do not treat an earlier state-only reply "
          "as the current reply. Once supplied, the reason is not missing on subsequent turns. "
          "Surgery, caring for a sick relative, vacation, and personal or family reasons are valid "
+         "reasons. A named leave benefit already identifies the kind of leave: do not ask why "
+         "someone needs parental leave when they ask whether PTO can extend it. Questions about "
+         "combining named benefits, using PTO before/after parental leave, and entering PTO are "
+         "general policy/procedure lookups: retrieve their rules and conditions without requiring "
+         "personal eligibility information. A short 'No' to a request for a reason declines sharing. "
          "reasons. Do not demand a diagnosis or detailed medical information. If the user declines "
          "to give a reason, set reason_declined=true, omit leave_reason from missing_details, and "
          "retrieve general leave/request information without deciding personal eligibility. "
@@ -304,7 +309,7 @@ def route_question(state):
          "Use out_of_scope for questions unrelated to company policy and Workday. Personal account "
          "balances require insufficient_evidence because the handbook has no personal account data. "
          "If a user asks which leave policy or local law applies personally, identify the absence "
-         "reason and jurisdiction from BOTH messages. If either is missing, use clarify and ask for "
+         "reason and jurisdiction from BOTH messages. If either is missing, use clarify. "
          "missing_details must list the missing fields using leave_reason, jurisdiction, residence, "
          "or service. Duration is not a reason. A state-only follow-up supplies "
          "location, not leave reason. Do not replace missing personal facts with a general legal "
@@ -338,6 +343,12 @@ def route_question(state):
 
 def find_evidence(state):
     query = " ".join(filter(None, [state.get("previous_question"), state["question"]]))
+    if ((state.get('clarification_context') or {}).get('general_policy')
+            and re.search(r'\b(?:parental|bonding|maternity|paternity)\s+leave\b',query,re.I)
+            and re.search(r'\b(?:PTO|paid time off|vacation|annual leave)\b',query,re.I)):
+        # Normalize the benefit's common names to the handbook heading while
+        # retaining the complete original question and its conditions.
+        query += ' GitLab Parental Leave Supplement with Paid Time Off'
     variant = os.getenv("POLICY_RETRIEVAL_VARIANT", "hybrid")
     return {"documents": retrieve_variant(query, variant, rerank=os.getenv("POLICY_RERANK") == "1")}
 
@@ -380,7 +391,10 @@ def respond(state):
             ("system", SYSTEM + "\nThe clarification_context records answers already provided. "
              "Never ask again for an accepted leave_reason or work_jurisdiction. If reason_declined "
              "is true, do not request a reason or medical details; give only general scoped guidance, "
-             "with conditional eligibility and no personal entitlement determination."),
+             "with conditional eligibility and no personal entitlement determination. If general_policy "
+             "is true, answer the named policy or procedure from relevant passages and preserve its "
+             "conditions. Do not ask for a personal reason, location or eligibility facts merely to "
+             "explain whether PTO may supplement parental leave. This is not a personal eligibility decision."),
             ("human", json.dumps(answer_context, ensure_ascii=False)),
         ])
         try:
@@ -406,10 +420,10 @@ def respond(state):
         result['clarification_context']=context
         # A second-stage model must not restart the reason loop after the router
         # accepted an answer. Fail closed rather than repeat the same demand.
-        if (context.get('leave_reason') or context.get('reason_declined')) and re.search(
+        if (context.get('leave_reason') or context.get('reason_declined') or context.get('general_policy')) and re.search(
                 r'\b(?:reason|why|type of leave|kind of leave)\b',result['answer'],re.I):
             result={'status':'insufficient_evidence','answer':NO_EVIDENCE,'sources':[]}
-    if context.get('reason_declined') and result['status'] in ('answered','insufficient_evidence','evidence_only'):
+    if context.get('reason_declined') and not context.get('general_policy') and result['status'] in ('answered','insufficient_evidence','evidence_only'):
         result['answer']=PRIVACY_NOTICE+'\n\n'+result['answer']
     return {"response": result}
 

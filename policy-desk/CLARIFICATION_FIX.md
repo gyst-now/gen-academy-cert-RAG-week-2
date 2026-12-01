@@ -18,3 +18,11 @@ Validation before staging:
 Run `python -m unittest test_grounding test_conversation` to repeat the deterministic regressions. This hotfix changes conversation handling only; it does not merge the question-splitting experiment or change retrieval, embeddings, corpus or schema. It does not claim perfect policy coverage.
 
 Staging additionally exposed the same loop in the legacy two-field request format. The fallback now accepts a substantive reason-only reply without the new context field; duration-only replies remain unresolved rather than being mistaken for a reason. Two additional regressions cover those paths.
+
+## Follow-up: named policy rules versus personal eligibility
+
+The exact example “Can I use PTO to extend parental leave?” still entered personal-reason clarification. The first repair covered supplying a reason, but missed avoiding an unnecessary reason request. General combinations of named benefits and PTO procedures now bypass missing-personal-detail prompts, while personal eligibility questions still ask for applicable facts. A short “No” to a reason request counts as declining to share. General policy answers do not display an irrelevant inability-to-determine-entitlement message.
+
+The search retains the full original question and adds the canonical parental/PTO handbook heading for common parental/bonding synonyms. This prevents a paraphrase from retrieving only generic PTO-entry instructions instead of the supplementation rule. All factual text still comes from validated source excerpts.
+
+Validation: 23 deterministic tests pass. Five real-model cases passed with the actual Supplement with Paid Time Off passage (f3ed83df9ab3ccad2661): the exact question twice, a bonding-leave paraphrase, and recovery from old reason prompts with “No” or an explicit refusal. The actual browser example button returned the cited policy and cleared prior clarification context.

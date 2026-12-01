@@ -101,5 +101,39 @@ class ConversationTests(unittest.TestCase):
         self.assertEqual(route.missing_details,['jurisdiction'])
         self.assertEqual(route.requested_facts,[])
 
+    def test_named_pto_parental_policy_does_not_require_a_personal_reason(self):
+        for text in ['Can I use PTO to extend parental leave?',
+                     'Can I take paid time off after bonding leave?',
+                     'May I supplement parental leave with annual leave?',
+                     'Can I use PTO after medical leave?',
+                     'What advance notice is required for PTO?',
+                     'How do I enter PTO in Workday?']:
+            with self.subTest(text=text):
+                route=rag.Route(status='clarify',missing_details=['leave_reason','jurisdiction'])
+                actual,context=reconcile({'question':text},route)
+                self.assertEqual(actual.status,'retrieve')
+                self.assertEqual(actual.missing_details,[])
+                self.assertTrue(context.general_policy)
+
+    def test_personal_eligibility_still_requires_missing_facts(self):
+        route=rag.Route(status='clarify',missing_details=['jurisdiction','service'])
+        actual,context=reconcile({'question':'Am I eligible for parental leave?'},route)
+        self.assertEqual(actual.status,'clarify')
+        self.assertFalse(context.general_policy)
+
+    def test_no_to_a_reason_request_is_a_privacy_choice(self):
+        route=rag.Route(status='clarify',missing_details=['leave_reason'])
+        actual,context=reconcile({'question':'No','previous_question':'Which leave applies? Illinois',
+            'clarification_context':{'missing_details':['leave_reason']}},route)
+        self.assertEqual(actual.status,'retrieve')
+        self.assertTrue(context.reason_declined)
+
+    def test_prior_policy_question_does_not_override_new_question(self):
+        route=rag.Route(status='clarify',missing_details=['jurisdiction'])
+        actual,context=reconcile({'question':'Which local law applies to me?',
+            'previous_question':'Can I use PTO to extend parental leave?'},route)
+        self.assertEqual(actual.status,'clarify')
+        self.assertFalse(context.general_policy)
+
 
 if __name__=='__main__':unittest.main()

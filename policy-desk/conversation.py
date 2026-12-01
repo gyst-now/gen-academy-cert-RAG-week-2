@@ -11,6 +11,7 @@ class ClarificationContext(BaseModel):
     reason_declined: bool = False
     work_jurisdiction: str = Field(default='',max_length=200)
     missing_details: list[MissingField] = Field(default_factory=list,max_length=4)
+    general_policy: bool = False
 
 
 PRIVACY_NOTICE = ("You don't need to share a reason here. Without it, I can show general leave "
@@ -32,15 +33,34 @@ US_STATES = set(('Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticu
     'West Virginia|Wisconsin|Wyoming|District of Columbia').casefold().split('|'))
 
 
+def general_policy_lookup(state):
+    """Combining named leave benefits is a rule lookup, not proof of eligibility."""
+    current=state['question']
+    # Short replies belong to the pending question; a new question is assessed
+    # on its own so an earlier policy lookup cannot override a topic change.
+    text=current if '?' in current or re.match(r'^(?:can|may|how|what|when|is|do|am)\b',current,re.I) else state.get('previous_question','')+' '+current
+    if re.search(r'\b(?:eligible|eligibility|qualify|entitled|my balance|hours left|local law|state law)\b',text,re.I):
+        return False
+    pto=bool(re.search(r'\b(?:PTO|paid time off|vacation|annual leave)\b',text,re.I))
+    named_leave=bool(re.search(r'\b(?:parental|bonding|maternity|paternity|sick|medical|caregiver|bereavement|jury|military)\s+leave\b',text,re.I))
+    combination=bool(re.search(r'\b(?:extend|after|before|combine|supplement|add|alongside|following)\b',text,re.I))
+    procedure=bool(re.search(r'\bhow\s+(?:do|can|should)\s+(?:I|we)\s+(?:enter|record|submit|request|book)\b',text,re.I))
+    return pto and ((named_leave and combination) or procedure or bool(re.search(r'\b(?:advance notice|notice requirements|PTO guidelines)\b',text,re.I)))
+
+
 def reconcile(state, routing):
     """A supplied/declined reason cannot become missing again on later turns."""
     previous=ClarificationContext.model_validate(state.get('clarification_context') or {})
     if routing.status not in ('retrieve','clarify'):
         return routing,previous
+    general_policy=general_policy_lookup(state)
     text=' '.join(filter(None,[state.get('previous_question'),state['question']]))
     current=state['question'].strip()
     reason=previous.leave_reason
-    declined=previous.reason_declined or routing.reason_declined or bool(DECLINE.search(text))
+    short_refusal=(current.rstrip('.!').casefold() in ('no','no thanks','no thank you','rather not')
+                   and ('leave_reason' in previous.missing_details or
+                        (state.get('previous_question') and 'leave_reason' in routing.missing_details)))
+    declined=previous.reason_declined or routing.reason_declined or bool(DECLINE.search(text)) or short_refusal
     jurisdiction=previous.work_jurisdiction
     # Extracted values must be actual user words, not model-inferred medical or location facts.
     if routing.work_jurisdiction and routing.work_jurisdiction.casefold() in text.casefold():
@@ -63,9 +83,11 @@ def reconcile(state, routing):
     missing=list(dict.fromkeys(routing.missing_details))
     if reason or declined:
         missing=[field for field in missing if field!='leave_reason']
+    if general_policy:
+        missing=[]
     # A known country may still require a state/province. Let the router ask
     # for that additional precision rather than treating any location as complete.
     status='clarify' if missing else ('retrieve' if routing.status=='clarify' else routing.status)
     context=ClarificationContext(leave_reason='' if declined else reason,reason_declined=declined,
-                                 work_jurisdiction=jurisdiction,missing_details=missing)
+                                 work_jurisdiction=jurisdiction,missing_details=missing,general_policy=general_policy)
     return routing.model_copy(update={'status':status,'missing_details':missing}),context
