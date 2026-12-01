@@ -16,7 +16,7 @@ from rank_bm25 import BM25Okapi
 
 from corpus import SNAPSHOT
 from clarification import enforce_context
-from evidence import MAX_FACTS, balanced_pool, select_evidence
+from evidence import MAX_FACTS, balanced_pool, select_evidence, verify_selection
 
 TOP_K = 5
 CANDIDATES = 12
@@ -321,8 +321,9 @@ def route_question(state):
          "For a PERSONAL FMLA eligibility assessment, ask for employment duration and actual hours "
          "when missing (service). These checks concern the supplied handbook's eligibility conditions. "
          "A general question about what a named policy says must use retrieve, not demand personal facts. "
-         "Personal account "
-         "balances require insufficient_evidence because the handbook has no personal account data. "
+         "The handbook has no individual's live account records. Requests to read a specific "
+         "person's balances, record contents, decisions or history require insufficient_evidence. "
+         "Questions about how to operate Workday use retrieve. "
          "If a user asks which leave policy or local law applies personally, identify the absence "
          "reason and jurisdiction from BOTH messages. If either is missing, use clarify and ask for "
          "missing_details must list the missing fields using leave_reason, jurisdiction, residence, "
@@ -377,6 +378,8 @@ def find_evidence(state):
         candidates = balanced_pool([docs for modes in searches for docs in modes])
         selection = select_evidence(candidates, facts, state["question"],
                                     state.get("previous_question", ""), model, TOP_K)
+        selection = verify_selection(selection, facts, state["question"],
+                                     state.get("previous_question", ""), model, TOP_K)
         coverage = selection.coverage
         if truncated:
             coverage.append({"fact": "Additional requested facts exceed this response budget",

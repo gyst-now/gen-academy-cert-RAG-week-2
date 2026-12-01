@@ -36,6 +36,14 @@ python evaluate_50.py --variants main fact_coverage --suite eval_validation_50.j
 
 The first fresh-set preflight reached U01–U18 and exposed an over-clarification bug: a named policy jurisdiction was treated as a missing personal work location during general handbook lookups. That preflight was stopped and excluded from the formal scores. Those 18 questions are development cases. The final set retains the untouched U19–U50 questions and adds 18 newly authored V01–V18 questions. Exact question text and labels are frozen in `eval_validation_50.json`. No final-set question was used to choose or tune this correction. The original preflight fixture and archived responses are retained for audit.
 
+## Final verification and reserve holdout
+
+The first untouched 50-question validation pass on revision b5ef676 found all expected supported evidence (34/34) but repeated a supplied leave reason in two cases and incorrectly treated sick-pay passages as support for an unrelated tuition limit. It passed 6/8 clarification checks and 3/4 partial-disclosure checks. These results are retained, not overwritten, and this 50-question set is now a development/retest set.
+
+The final candidate adds an independent verifier over the five selected passages. Every retained fact citation must have a real contiguous supporting quote; fabricated quotes and quotes without a substantive subject match are rejected. The verifier assesses completeness separately from the first selector, and a gap in either assessment produces the partial notice. A server check removes generic leave-reason prompts when a concrete reason has already been stated.
+
+Final protocol: retest the old 50 and the revised 50 once each against main, then run two paired passes on 15 additional untouched reserve questions (`eval_holdout_15.json`). The reserve has 9 answerable cases (including 2 partial) and 6 routing cases, with 3 explicit clarification checks. Final headline freshness claims refer to those 15 reserve questions. Reused validation results are labeled as retests. All formal final runs must use identical runtime hashes. A future merge assessment should inspect complete reserve evidence, all clarification and partial-disclosure checks, source fidelity, regressions and latency. The branch remains unmerged regardless.
+
 ## Results
 
 Pending the frozen comparison runs.

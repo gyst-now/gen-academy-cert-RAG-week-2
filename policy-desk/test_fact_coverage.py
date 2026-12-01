@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 
 from langchain_core.documents import Document
 from clarification import enforce_context
-from evidence import EvidencePlan, allocate, balanced_pool, select_evidence
+from evidence import EvidencePlan, Selection, allocate, balanced_pool, select_evidence, verify_selection
 import rag
 
 
@@ -64,8 +64,51 @@ class EvidenceTests(unittest.TestCase):
         self.assertIn(doc(1).page_content,response['answer'])
         model.return_value.invoke.assert_not_called()
 
+    def test_independent_verification_requires_a_real_quote_about_the_fact(self):
+        selection=Selection([doc(1)],[{'fact':'Source exception','complete':True}])
+        model=Mock();model.invoke.return_value=SimpleNamespace(text=json.dumps({'facts':[
+            {'fact':1,'citations':[1],'complete':True,'proofs':[{'citation':1,'quote':doc(1).page_content}]}]}))
+        result=verify_selection(selection,['Source exception'],'Question','',model)
+        self.assertTrue(result.coverage[0]['complete'])
+        self.assertEqual(result.documents,[doc(1)])
+
+    def test_exact_but_unrelated_pay_text_cannot_verify_a_reimbursement_cap(self):
+        paragraph=Document(id='pay',page_content='Eligible employees receive 100% of their weekly wages for up to 25 working days.',
+                           metadata={'title':'Policy','section':'Sick pay','scope':'global'})
+        selection=Selection([paragraph],[{'fact':'Annual tuition reimbursement cap','complete':True}])
+        model=Mock();model.invoke.return_value=SimpleNamespace(text=json.dumps({'facts':[
+            {'fact':1,'citations':[1],'complete':True,'proofs':[{'citation':1,'quote':paragraph.page_content}]}]}))
+        result=verify_selection(selection,['Annual tuition reimbursement cap'],'Question','',model)
+        self.assertEqual(result.documents,[])
+        self.assertFalse(result.coverage[0]['complete'])
+
+    def test_invented_quote_cannot_verify_a_fact(self):
+        selection=Selection([doc(1)],[{'fact':'Source exception','complete':True}])
+        model=Mock();model.invoke.return_value=SimpleNamespace(text=json.dumps({'facts':[
+            {'fact':1,'citations':[1],'complete':True,'proofs':[{'citation':1,'quote':'Source exception is waived in all circumstances.'}]}]}))
+        result=verify_selection(selection,['Source exception'],'Question','',model)
+        self.assertEqual(result.documents,[])
+        self.assertFalse(result.coverage[0]['complete'])
+
+    def test_missing_fact_verification_keeps_a_supported_part_and_discloses_gap(self):
+        selection=Selection([doc(1)],[{'fact':'Source exception','complete':True},{'fact':'Unknown reimbursement','complete':False}])
+        model=Mock();model.invoke.return_value=SimpleNamespace(text=json.dumps({'facts':[
+            {'fact':1,'citations':[1],'complete':True,'proofs':[{'citation':1,'quote':doc(1).page_content}]},
+            {'fact':2,'citations':[],'complete':False,'proofs':[]}]}))
+        checked=verify_selection(selection,['Source exception','Unknown reimbursement'],'Question','',model)
+        response=rag.respond({'question':'Question','documents':checked.documents,'coverage_check':checked.coverage})['response']
+        self.assertEqual(len(response['sources']),1)
+        self.assertIn('do not verify the remaining part',response['answer'])
+
 
 class ClarificationTests(unittest.TestCase):
+    def test_explicit_leave_reason_is_not_requested_again(self):
+        for question in ['I work in the United States and my parent needs medical care. Which state leave program can I claim?',
+                         'I work in the United States and have surgery scheduled. Which local leave policy applies to me?']:
+            with self.subTest(question=question):
+                route=rag.Route(status='clarify',missing_details=['leave_reason','jurisdiction'],work_country='United States')
+                updated,_=enforce_context({'question':question},route)
+                self.assertEqual(updated.missing_details,['jurisdiction'])
     def test_empty_array_serialization_does_not_drop_required_context_checks(self):
         route=rag.Route.model_validate({'status':'retrieve','missing_details':'',
                                         'requested_facts':None,'work_country':None})

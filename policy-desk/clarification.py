@@ -68,6 +68,14 @@ def enforce_context(state, routing):
     if state_rule or local_rule or choose:
         level = "subdivision"
     missing = list(dict.fromkeys(routing.missing_details))
+    stated_reason = bool(re.search(
+        r"\b(?:have|having|need|undergo|undergoing|recover\w*)\b.{0,35}\b(?:surgery|operation|medical treatment)\b|"
+        r"\b(?:surgery|operation)\b.{0,20}\b(?:scheduled|recovery)\b|"
+        r"\bmy\s+(?:parent|mother|father|spouse|partner|child|sibling|family member)\b.{0,60}"
+        r"\b(?:medical care|serious health condition|illness|sick|injur\w*)\b|"
+        r"\b(?:I am|I'm)\s+(?:sick|ill|pregnant)\b", text, re.I))
+    if stated_reason and "leave_reason" in missing:
+        missing.remove("leave_reason")
     named_policy = bool(re.search(r"\b(?:CFRA|FMLA|NYPFL)\b", text, re.I))
     procedure = bool(GENERAL_PROCEDURE.search(text)) and not ELIGIBILITY.search(text)
     general_named_policy = named_policy and (procedure or not assessment) and not (choose or state_rule or local_rule)

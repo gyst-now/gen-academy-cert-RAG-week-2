@@ -144,6 +144,8 @@ def main():
                 if 'required_fields' in case:
                     missing=set(result['routing'].missing_details)
                     row['clarification_pass']=(response['status']=='clarify' and set(case['required_fields'])<=missing and missing.isdisjoint(case.get('forbidden_fields',[])))
+                    text=response['answer'].casefold()
+                    row['clarification_pass'] = row['clarification_pass'] and all(term.casefold() in text for term in case.get('clarification_contains',[])) and not any(term.casefold() in text for term in case.get('clarification_excludes',[]))
                 if response['status']=='answered':
                     sources=response['sources']
                     exact=all(s['id'] in by_id and s['excerpt']==by_id[s['id']]['content'] and s['url']==by_id[s['id']]['metadata']['url'] for s in sources)
