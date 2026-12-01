@@ -9,7 +9,7 @@ from time import perf_counter
 from dotenv import load_dotenv
 
 from corpus import ROOT
-from rag import TOP_K, retrieve, respond
+from rag import TOP_K, retrieve, respond, route_question
 
 
 def matches(doc, target):
@@ -38,7 +38,8 @@ def evaluate(cases, mode, rerank, generate, *, search=None):
             ],
         }
         if generate:
-            answer = respond({"documents": docs, "question": case["question"]})["response"]
+            answer = respond({"documents": docs, "question": case["question"],
+                              **route_question({"question": case["question"]})})["response"]
             cited_ids = {item["id"] for item in answer["sources"]}
             result.update(
                 response=answer,

@@ -43,6 +43,8 @@ Deploy a preview through the Vercel dashboard or by running `vercel deploy` from
 
 ## Evaluation and demo
 
+Policy answers use source excerpts selected by the model and rendered verbatim by the server, with their section and scope. The server ignores model-written factual prose, validates citation indexes, and adds an explicit notice for partial answers. Clarification requests ask for the leave reason and jurisdiction when both are missing, and retain follow-up context. This preserves source conditions while leaving relevance, completeness, and corpus freshness to be evaluated separately. Run `python -m unittest test_grounding` for the answer-boundary regressions. Hosted `/api/status` also reports the deployed `POLICY_REVISION`.
+
 Run `uv run python evaluate.py` to measure retrieval. With a configured chat model, add `--generate` to score routing and citation coverage for the app's active variant. Review the factual claims against the cited excerpts for faithfulness. The detailed JSON goes to `data/evaluation.json`; the [evaluation report](EVALUATION.md) records the baseline and what remains to be measured.
 
 For the class recording, show a direct Workday PTO question, one question combining parental leave and PTO, an ambiguous two-week absence, and an expense question outside the corpus. Open a cited section and briefly show the evaluation results and a retrieval miss. Record after the live model evaluation is available.

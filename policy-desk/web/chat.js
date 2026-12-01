@@ -9,7 +9,7 @@ let previousQuestion = null;
 
 fetch("/api/status").then(response => response.json()).then(status => {
   mode.textContent = status.snapshot_ready
-    ? (status.generation ? "Cited policy answers" : "Evidence search")
+    ? (status.generation ? "Cited handbook excerpts" : "Evidence search")
     : "Snapshot required";
   accessWrap.hidden = !status.access_code_required;
 }).catch(() => { mode.textContent = "Status unavailable"; });

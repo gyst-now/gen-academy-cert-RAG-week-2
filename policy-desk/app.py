@@ -35,7 +35,9 @@ def status():
              if store == "supabase" else SNAPSHOT.is_file())
     return {"store": store, "generation": bool(os.getenv("CHAT_MODEL")),
             "snapshot_ready": ready,
-            "access_code_required": bool(os.getenv("DEMO_ACCESS_CODE"))}
+            "access_code_required": bool(os.getenv("DEMO_ACCESS_CODE")),
+            "answer_mode": "cited_excerpts",
+            "revision": os.getenv("POLICY_REVISION", "unknown")}
 
 
 @app.post("/api/chat")
